@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ali and the Robot</title>
-<meta name="claude:search" content="A children's game app in simple English that teaches the basics of artificial intelligence. The child names a robot, then teaches it by sorting picture cards into baskets, trains it, and tests it on new cards. Colourful map of lessons, spoken instructions, picture quizzes, stars and a certificate. Like a kids' machine learning playground.">
+<meta name="claude:search" content="A children's learning app in simple English that teaches artificial intelligence from zero across five worlds: teaching a robot with picture cards, data and charts, patterns and logic, words, chatbots and APIs, and simple coding with a grid robot. Spoken instructions, picture quizzes, stars, an AI words book and certificates. Like a kids' AI and coding playground.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -21,15 +21,16 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
 <body>
 
 <style>
-header{background:var(--sky);display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;z-index:5}
+header{background:var(--sky);display:flex;align-items:center;gap:8px;padding:10px 12px;position:sticky;top:0;z-index:5}
 header h1{font-size:20px;line-height:1.15;margin:0;flex:1;color:#fff;text-shadow:0 2px 0 #0003}
 .pill{background:#fff;color:#1b1f3b;border-radius:99px;padding:4px 12px;font-weight:800;font-size:18px;display:flex;align-items:center;gap:4px}
-.ib{width:44px;height:44px;border-radius:50%;background:#fff3;color:#fff;font-size:22px;display:grid;place-items:center}
+.ib{width:44px;height:44px;border-radius:50%;background:#fff3;color:#fff;font-size:22px;display:grid;place-items:center;flex:none}
 </style>
 <header>
   <button class="ib" id="homeBtn" aria-label="Map">🗺️</button>
   <h1 id="hdr">Ali and the Robot</h1>
   <span class="pill">⭐ <span id="starCount">0</span></span>
+  <button class="ib" id="wordsBtn" aria-label="AI words">📖</button>
   <button class="ib" id="parentBtn" aria-label="Parents">👪</button>
 </header>
 
@@ -42,6 +43,8 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 .big{display:block;width:100%;background:var(--acc);color:#fff;font-size:26px;font-weight:800;border-radius:22px;padding:14px;box-shadow:0 6px 0 #c25500;margin-top:16px}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #c25500}
 .big.green{background:var(--ok);box-shadow:0 6px 0 #138049}
+.big.grey{background:#8a93a8;box-shadow:0 6px 0 #5d6475}
+.big[disabled]{opacity:.45}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .names button{background:var(--card);border-radius:20px;padding:14px;font-size:26px;font-weight:800;box-shadow:0 4px 0 #0002}
 .names button span{display:block;font-size:40px}
@@ -60,11 +63,14 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 .me small{color:var(--soft);font-size:15px}
 .acc{font-size:22px;letter-spacing:2px}
 .world{margin-top:18px;border-radius:26px;padding:14px;background:linear-gradient(180deg,#7ad7f5,#b8ecff)}
-:root[data-theme=dark] .world{background:linear-gradient(180deg,#14506f,#0f3650)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .world{background:linear-gradient(180deg,#14506f,#0f3650)}}
-.world h2{margin:0 0 6px;font-size:26px;color:#1b1f3b}
-:root[data-theme=dark] .world h2{color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .world h2{color:#fff}}
+.world.w2{background:linear-gradient(180deg,#ffd77a,#fff0c2)}
+.world.w3{background:linear-gradient(180deg,#b9a6ff,#e3dbff)}
+.world.w4{background:linear-gradient(180deg,#7fe3b0,#d2f7e3)}
+.world.w5{background:linear-gradient(180deg,#ff9db8,#ffdbe5)}
+.world h2{margin:0 0 6px;font-size:24px;line-height:1.2;color:#1b1f3b}
+.world.locked{background:var(--card);opacity:.7}
+.world.locked h2{color:var(--ink)}
+.world.locked small{color:var(--soft);font-size:16px}
 .path{display:flex;flex-direction:column;gap:12px;position:relative;padding:6px 0}
 .stop{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:10px 12px;box-shadow:0 5px 0 #0002;text-align:start;width:88%}
 .stop:nth-child(even){margin-inline-start:12%}
@@ -73,11 +79,7 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 .stop small{font-size:20px;letter-spacing:1px}
 .stop.next{outline:4px solid var(--acc);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{outline-color:transparent}}
-.locked{opacity:.55;filter:grayscale(.6)}
-.lockw{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px;margin-top:10px;opacity:.7}
-.lockw .ic{font-size:34px}
-.lockw b{display:block;font-size:20px}
-.lockw small{color:var(--soft);font-size:15px}
+.stop[disabled]{opacity:.55;filter:grayscale(.6)}
 .lab{margin-top:18px;background:var(--card);border-radius:24px;padding:14px}
 .lab h3{margin:0 0 8px;font-size:22px}
 .shelf{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
@@ -87,9 +89,22 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 </style>
 <section id="map" class="hide">
   <div class="me"><svg id="mapBot" viewBox="0 0 120 120"></svg><div><b id="botName"></b><small>Ali's robot</small><div class="acc" id="accs"></div></div></div>
-  <div class="world"><h2>World 1: Teach the Robot 🤖</h2><div class="path" id="path"></div></div>
+  <div id="worlds"></div>
   <div class="lab"><h3>🧪 Ali's Lab: robots you trained</h3><div class="shelf" id="shelf"></div></div>
-  <div id="lockedWorlds"></div>
+</section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.wcard{background:var(--card);border-radius:20px;padding:12px;text-align:center;box-shadow:0 4px 0 #0002}
+.wcard .p{font-size:40px;line-height:1.1}
+.wcard b{display:block;font-size:20px;line-height:1.2}
+.wcard small{display:block;font-size:15px;color:var(--soft);line-height:1.3}
+.wcard.lk{opacity:.45}
+</style>
+<section id="words" class="hide">
+  <div class="bubble">📖 My AI Words <span id="wcount"></span></div>
+  <button class="big green" id="wordGame">🎯 Word game</button>
+  <div class="wgrid" id="wgrid"></div>
 </section>
 
 <style>
@@ -97,13 +112,18 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 .prog i{flex:1;height:10px;border-radius:9px;background:#0001}
 .prog i.on{background:var(--acc)}
 .scene{text-align:center;padding:10px 0}
-.scene .pic{font-size:96px;line-height:1.1;min-height:120px;animation:pop .5s}
+.scene .pic{font-size:90px;line-height:1.1;min-height:110px;animation:pop .5s}
 @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}}
 .scene .line{font-size:23px;font-weight:700;background:var(--card);border-radius:22px;padding:14px;margin-top:10px}
 .word{background:var(--sun);color:#1b1f3b;border-radius:26px;padding:20px;text-align:center;margin-top:10px}
-.word .en{font-size:44px;font-weight:800;direction:ltr;line-height:1.1}
-.word .ar{font-size:28px;font-weight:800}
-.word .pic{font-size:70px}
+.word .en{font-size:42px;font-weight:800;line-height:1.1}
+.word .ar{font-size:22px;font-weight:700;line-height:1.3;margin-top:6px}
+.word .pic{font-size:64px}
+.more{display:grid;gap:8px;margin-top:10px}
+.more button{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 14px;text-align:start;box-shadow:0 3px 0 #0002}
+.more button span{font-size:34px}
+.more button b{display:block;font-size:20px;line-height:1.1}
+.more button small{font-size:15px;color:var(--soft);line-height:1.2}
 </style>
 <section id="lesson" class="hide">
   <div class="prog" id="prog"></div>
@@ -112,28 +132,30 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 
 <style>
 .bot-row{display:flex;align-items:center;gap:10px}
-.bot-row svg{width:76px;height:76px;flex:none}
+.bot-row svg{width:70px;height:70px;flex:none}
 .bot-row .bubble{flex:1;margin:0;font-size:19px;text-align:start}
 .baskets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.basket{background:var(--card);border-radius:22px;padding:8px;min-height:130px;border:4px dashed #0002;text-align:center;transition:transform .15s}
+.basket{background:var(--card);border-radius:22px;padding:8px;min-height:120px;border:4px dashed #0002;text-align:center;transition:transform .15s}
 .basket.pick{border-color:var(--acc);border-style:solid;transform:scale(1.03)}
-.basket h4{margin:0;font-size:20px}
+.basket h4{margin:0;font-size:19px;line-height:1.2}
 .basket h4 span{font-size:34px;display:block;line-height:1}
 .basket .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
-.chip{font-size:30px;width:46px;height:46px;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.chip{font-size:28px;min-width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;padding:0 4px}
 .chip.wrong{animation:shake .4s 3}
 .chip.fixed{background:#c8f7dc}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.rule{background:var(--sun);color:#1b1f3b;border-radius:18px;padding:8px 12px;font-weight:800;font-size:19px;text-align:center;margin-top:10px}
 .hand{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-.cardx{font-size:52px;width:84px;height:84px;border-radius:20px;background:var(--card);box-shadow:0 5px 0 #0002;display:grid;place-items:center}
+.cardx{font-size:48px;min-width:80px;min-height:80px;border-radius:20px;background:var(--card);box-shadow:0 5px 0 #0002;display:grid;place-items:center;padding:4px 8px;line-height:1.1}
+.cardx small{display:block;font-size:15px;font-weight:700;max-width:130px}
 .cardx.sel{outline:5px solid var(--acc);transform:translateY(-6px)}
-.cardx.no{animation:shake .4s}
+.no{animation:shake .4s}
 .testbox{background:var(--card);border-radius:26px;padding:16px;text-align:center;margin-top:12px}
-.testbox .pic{font-size:90px;line-height:1.1}
-.guess{font-size:24px;font-weight:800;margin:6px 0;min-height:40px}
+.testbox .pic{font-size:86px;line-height:1.1}
+.guess{font-size:23px;font-weight:800;margin:6px 0;min-height:40px}
 .thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
 .thumbs button{font-size:46px;background:var(--bg);border-radius:20px;padding:6px;box-shadow:0 4px 0 #0002}
-.score{display:flex;gap:6px;justify-content:center;margin-top:10px;font-size:26px}
+.score{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;font-size:26px}
 .bars{background:var(--card);border-radius:24px;padding:14px;margin-top:12px}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;align-items:center;gap:8px;margin:10px 0;font-size:18px;font-weight:700}
 .bar div{height:30px;border-radius:12px;background:#0001;overflow:hidden}
@@ -143,9 +165,13 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .qopts{display:grid;gap:12px;margin-top:12px}
 .qopts button{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;padding:12px 16px;font-size:22px;font-weight:700;box-shadow:0 5px 0 #0002;text-align:start}
-.qopts button span{font-size:48px}
+.qopts button span{font-size:42px;flex:none}
 .qopts button.right{background:#c8f7dc;color:#1b1f3b}
 .qopts button.nope{background:#ffd3dc;color:#1b1f3b;animation:shake .4s}
+.show{background:var(--card);border-radius:22px;padding:14px;margin-top:12px;text-align:center;font-size:44px;line-height:1.3;word-spacing:4px;letter-spacing:2px}
+.show.txt{font-size:24px;font-weight:700;letter-spacing:0}
+.cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cards span{font-size:30px;background:var(--bg);border-radius:12px;padding:2px 10px}
 .end{text-align:center}
 .end .stars{font-size:60px;letter-spacing:6px}
 .cert{border:8px double var(--acc);border-radius:24px;padding:20px;background:#fffbea;color:#1b1f3b;text-align:center;margin-top:12px}
@@ -157,30 +183,70 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 </style>
 
 <style>
+.scenebox{background:var(--card);border-radius:22px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:34px;margin-top:12px}
+.crow{display:grid;grid-template-columns:3em 44px minmax(0,1fr) 44px;align-items:center;gap:8px;background:var(--card);border-radius:18px;padding:6px 10px;margin-top:8px}
+.crow .e{font-size:34px}
+.crow b{font-size:30px;text-align:center}
+.crow button{width:44px;height:44px;border-radius:50%;background:var(--sun);color:#1b1f3b;font-size:26px;font-weight:800}
+.crow.bad{outline:4px solid var(--bad)}
+.chart{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;background:var(--card);border-radius:22px;padding:14px 10px 8px;margin-top:12px;height:280px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;height:100%;justify-content:flex-end}
+.col .stack{display:flex;flex-direction:column-reverse;gap:3px;width:100%;max-width:56px}
+.col .stack i{height:20px;border-radius:5px;background:var(--acc)}
+.col .lbl{font-size:30px;line-height:1}
+.col .num{font-weight:800;font-size:18px}
+.col button{width:40px;height:40px;border-radius:50%;background:var(--sun);color:#1b1f3b;font-weight:800;font-size:22px}
+.col.bad .stack i{background:var(--bad)}
+.target{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.target span{background:var(--sun);color:#1b1f3b;border-radius:14px;padding:4px 12px;font-size:22px;font-weight:800}
+.answer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:70px;background:var(--card);border-radius:20px;padding:8px;margin-top:12px;border:4px dashed #0002}
+.answer span{font-size:40px}
+.chat{background:var(--card);border-radius:22px;padding:12px;margin-top:12px;min-height:160px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;border-radius:18px;padding:8px 14px;font-size:20px;font-weight:700;line-height:1.3}
+.msg.me{align-self:flex-end;background:var(--acc);color:#fff}
+.msg.bot{align-self:flex-start;background:var(--bg)}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qchips button{background:var(--sun);color:#1b1f3b;border-radius:16px;padding:8px 14px;font-size:19px;font-weight:700;box-shadow:0 3px 0 #0002}
+.qchips button.used{opacity:.5}
+.grid{display:grid;gap:5px;background:var(--card);border-radius:20px;padding:8px;margin:12px auto 0;max-width:340px}
+.grid div{aspect-ratio:1;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:34px}
+.grid div.w{background:#7a5a3a}
+.prog-row{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;background:var(--card);border-radius:18px;padding:8px;margin-top:10px;align-items:center;border:4px dashed #0002}
+.prog-row button,.prog-row span{font-size:30px;width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.prog-row .hl{outline:4px solid var(--acc)}
+.cmds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.cmds button{font-size:32px;background:var(--card);border-radius:16px;padding:6px;box-shadow:0 4px 0 #0002}
+.reps{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:20px;font-weight:800}
+.reps button{background:var(--card);border-radius:14px;padding:6px 14px;font-size:22px;font-weight:800;box-shadow:0 3px 0 #0002}
+.reps button.on{background:var(--acc);color:#fff}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row2 .big{margin-top:12px}
+</style>
+
+<style>
 .modal{position:fixed;inset:0;background:#0008;z-index:30;display:grid;place-items:center;padding:16px}
 .modal .box{background:var(--card);border-radius:24px;padding:18px;max-width:560px;max-height:85vh;overflow:auto;font-size:17px}
 .modal h3{margin:0 0 8px;font-size:24px}
-.modal li{margin-bottom:8px}
+.modal h4{margin:12px 0 4px;font-size:19px}
+.modal li{margin-bottom:6px}
 .modal .x{float:right;font-size:26px;width:44px;height:44px}
-.foot{font-size:14px;color:var(--soft);text-align:center;margin-top:24px}
 </style>
 <div class="modal hide" id="parent"><div class="box">
   <button class="x" id="closeParent" aria-label="Close">✖</button>
   <h3>👪 Parent guide</h3>
   <p>One lesson a day, 10–15 minutes, after the abacus. Let him play alone. After each lesson, ask him this question out loud:</p>
-  <ol id="guide"></ol>
+  <div id="guide"></div>
   <p>If he wants more, let him play. If he is bored, stop and continue tomorrow.</p>
-  <button class="big" id="resetBtn" style="background:#888;box-shadow:0 6px 0 #555;font-size:18px">Start again (delete progress)</button>
+  <button class="big grey" id="resetBtn" style="font-size:18px">Start again (delete progress)</button>
 </div></div>
 </main>
 <div class="confetti" id="confetti"></div>
 
 <script>
 {
-/* ---------- content ---------- */
+/* ================= CONTENT ================= */
 const NAMES=[{n:'Zico',e:'⚡'},{n:'Bibo',e:'🎈'},{n:'Ruby',e:'💎'},{n:'Toto',e:'🚀'}];
-const ACC=['🧠','🎓','📚','🔍','📝','🏆'];
-/* card features for the robot's "brain" */
+/* robot brain cards: emoji, name, features, label */
 const C={
  apple:['🍎','apple',[8,9,8],'F'],banana:['🍌','banana',[9,2,8],'F'],grapes:['🍇','grapes',[8,8,3],'F'],straw:['🍓','strawberry',[9,6,9],'F'],orange:['🍊','orange',[7,10,9],'F'],melon:['🍉','watermelon',[8,9,4],'F'],pear:['🍐','pear',[7,6,3],'F'],cherry:['🍒','cherries',[8,9,9],'F'],mango:['🥭','mango',[9,6,8],'F'],lemon:['🍋','lemon',[1,7,8],'F'],
  carrot:['🥕','carrot',[4,1,8],'V'],broc:['🥦','broccoli',[1,5,1],'V'],cucu:['🥒','cucumber',[2,2,1],'V'],corn:['🌽','corn',[5,2,8],'V'],potato:['🥔','potato',[1,7,3],'V'],onion:['🧅','onion',[2,9,4],'V'],egg:['🍆','eggplant',[2,4,2],'V'],pepper:['🫑','pepper',[3,6,2],'V'],lettuce:['🥬','lettuce',[1,5,1],'V'],garlic:['🧄','garlic',[1,8,2],'V'],
@@ -189,58 +255,204 @@ const C={
  dolphin:['🐬','dolphin',[10,0,10],'S'],octo:['🐙','octopus',[0,0,10],'S'],tropic:['🐠','fish',[10,0,10],'S'],crab:['🦀','crab',[0,8,7],'S'],shark:['🦈','shark',[10,0,10],'S'],whale:['🐳','whale',[10,0,10],'S'],
  lion:['🦁','lion',[0,10,1],'L'],ele2:['🐘','elephant',[0,10,1],'L'],monk2:['🐒','monkey',[0,10,1],'L'],rabbit:['🐇','rabbit',[0,10,1],'L'],giraffe:['🦒','giraffe',[0,10,1],'L'],horse:['🐎','horse',[0,10,1],'L']
 };
-const BK={F:['🍎','Fruit'],V:['🥕','Vegetable'],Y:['🪽','Can fly'],N:['🦶','Cannot fly'],S:['🌊','Sea'],L:['🌳','Land'],A:['🧠','It learns'],M:['⚙️','It does not learn']};
-const L1CARDS={lamp:['💡','a lamp','M'],voice:['🗣️','a phone that understands you','A'],calc:['🧮','a calculator','M'],cam:['📸','a camera that knows faces','A'],car:['🚗','a car that drives by itself','A'],alarm:['⏰','an alarm clock','M']};
+const BK={F:['🍎','Fruit'],V:['🥕','Vegetable'],Y:['🪽','Can fly'],N:['🦶','Cannot fly'],S:['🌊','Sea'],L:['🌳','Land']};
+const W=(en,mean,pic,say)=>({en,ar:mean,pic,say});
 
-const LESSONS=[
-{id:1,icon:'🧠',title:'What is AI?',word:{en:'AI',ar:'Artificial Intelligence',pic:'🤖🧠',say:'A I. Artificial Intelligence. A machine that learns from examples.'},
+const WORLDS=[
+{n:1,title:'World 1: Teach the Robot 🤖',lessons:[
+{id:1,icon:'🧠',title:'What is AI?',word:W('AI','Artificial Intelligence','🤖🧠','A I. Artificial Intelligence. A machine that learns from examples.'),
+ more:[W('Computer Vision','AI that understands pictures','👁️📸','Computer vision. A I that can understand pictures and faces.'),W('Voice Assistant','AI that understands your voice','🗣️📱','Voice assistant. A I that understands your voice and answers.'),W('Robot','A machine that can move and do jobs','🤖','Robot. A machine that can move and do jobs.')],
  ask:'What is different between a lamp and a phone that understands you?',
  story:[['🤖','Hi Ali! Many machines work by themselves.'],['💡','A lamp turns on when you press the button. Every time, the same thing. It does not learn.'],['📱🗣️','But a phone can understand your voice! It learned from many voices.'],['🧠','A machine that learns from examples is called A I.'],['🎮','Let\'s play! Put each card in the right basket.']],
- game:{type:'sort'},
+ game:{type:'sort',bk:[['🧠','It learns'],['⚙️','It does not learn']],cards:[['💡','a lamp',1],['🗣️','a phone that understands you',0],['🧮','a calculator',1],['📸','a camera that knows faces',0],['🚗','a car that drives by itself',0],['⏰','an alarm clock',1]]},
  quiz:[['Which one learns?',[['💡','A lamp'],['📸','A camera that knows faces',1]]],['How does A I learn?',[['📚','From many examples',1],['🪄','From magic'],['😴','From sleeping']]],['Does a calculator learn by itself?',[['👍','Yes'],['👎','No',1]]]]},
-{id:2,icon:'🍎',title:'Learn from examples',word:{en:'Training',ar:'Teaching the robot with examples',pic:'🏋️🤖',say:'Training. When the robot looks at examples and learns.'},
+{id:2,icon:'🍎',title:'Learn from examples',word:W('Training','Teaching the robot with examples','🏋️🤖','Training. When the robot looks at examples and learns.'),
+ more:[W('Label','The name we give each example','🏷️','Label. The name we give each example, like fruit or vegetable.')],
  ask:'How did you teach the robot?',lab:['🍎','Fruit Finder'],
  story:[['🤖❓','The robot wants to know: fruit or vegetable? But it never saw food!'],['🍎🥕','You will show it examples. This is fruit. This is a vegetable.'],['🔍','The robot looks: Is it sweet? Is it round? Is the color bright?'],['🏋️','When the robot learns from examples, we call it training.']],
  game:{type:'ml',bk:['F','V'],steps:[{do:'sort',cards:['apple','carrot','banana','broc','grapes','potato']},{do:'train'},{do:'test',cards:['straw','cucu','orange','onion'],tag:'A'}]},
  quiz:[['How did the robot learn?',[['🃏','From the examples I gave it',1],['📺','From TV']]],['The robot looks at examples and learns. What is it called?',[['🏋️','Training',1],['🍽️','Eating']]],['The examples are called data. What is data?',[['🃏','The cards and examples',1],['🔋','A battery']]]]},
-{id:3,icon:'📚',title:'More data, smarter robot',word:{en:'Data',ar:'All the examples we give the robot',pic:'🗂️📊',say:'Data. All the examples we use to teach the robot.'},
+{id:3,icon:'📚',title:'More data, smarter robot',word:W('Data','All the examples we give the robot','🗂️📊','Data. All the examples we use to teach the robot.'),
+ more:[W('Prediction','The robot\'s guess','🔮','Prediction. The robot\'s guess about a new card.')],
  ask:'Why was the robot smarter the second time?',lab:['📚','Smart Fruit Finder'],
  story:[['🤖','The robot saw only two examples: a lemon and corn.'],['🍋','A lemon is sour, not sweet. The robot will get confused!'],['📚','More examples help the robot learn better. Like you with the abacus. More practice, more smart!']],
  game:{type:'ml',bk:['F','V'],steps:[{do:'set',ex:['lemon','corn']},{do:'train'},{do:'test',cards:['melon','pear','cherry','broc','egg','pepper'],tag:'A'},{do:'say',t:'With only two examples, the robot made many mistakes! Let\'s give it more examples.'},{do:'sort',cards:['apple','carrot','banana','potato','grapes','onion','straw','lettuce','orange','garlic']},{do:'train'},{do:'test',cards:['melon','pear','cherry','broc','egg','pepper'],tag:'B'},{do:'compare',a:'2 examples',b:'12 examples'}]},
  quiz:[['When is the robot smarter?',[['📚','With many examples',1],['📄','With one example']]],['You practice the abacus a lot. You get…',[['🐢','Slower'],['🚀','Smarter',1]]],['All the examples are called…',[['🗂️','Data',1],['🎈','Balloons']]]]},
-{id:4,icon:'🕵️',title:'Bad data',word:{en:'Bad Data',ar:'Wrong examples',pic:'🐱🃏',say:'Bad data. Wrong examples. If we teach the robot wrong, it makes mistakes.'},
+{id:4,icon:'🕵️',title:'Bad data',word:W('Bad Data','Wrong examples','🐱🃏','Bad data. Wrong examples. If we teach the robot wrong, it makes mistakes.'),
  ask:'What happens if we teach the robot wrong things?',
  story:[['🐱','A naughty cat mixed the cards! Some cards are in the wrong basket.'],['🤖','The robot does not know they are wrong. It believes everything.'],['🕵️','You are the detective! Find the wrong cards and fix them.']],
  game:{type:'ml',bk:['F','V'],steps:[{do:'set',ex:[['banana','F'],['grapes','F'],['straw','F'],['broc','F'],['cucu','F'],['carrot','V'],['potato','V'],['onion','V'],['orange','V'],['apple','V']]},{do:'train'},{do:'test',cards:['cherry','lettuce','egg','melon','mango','pepper'],tag:'A'},{do:'fix'},{do:'train'},{do:'test',cards:['cherry','lettuce','egg','melon','mango','pepper'],tag:'B'},{do:'compare',a:'Bad data',b:'Fixed data'}]},
  quiz:[['We teach the robot wrong things. What happens?',[['😵','It makes mistakes',1],['😎','It gets smart']]],['Who fixes bad data?',[['🕵️','Me, the engineer',1],['🐱','The cat']]],['Does the robot know a card is wrong?',[['👍','Yes'],['👎','No',1]]]]},
-{id:5,icon:'📝',title:'Test the robot',word:{en:'Test',ar:'Check the robot with new cards',pic:'📝✅',say:'Test. We check the robot with new cards it never saw.'},
+{id:5,icon:'📝',title:'Test the robot',word:W('Test','Check the robot with new cards','📝✅','Test. We check the robot with new cards it never saw.'),
+ more:[W('Accuracy','How many answers are right','🎯','Accuracy. How many answers the robot gets right.')],
  ask:'Why did the robot say a penguin can fly?',lab:['🦅','Flying Finder'],
  story:[['📝','At school you take tests, right? The robot needs a test too.'],['🙈','If we ask it the same cards it learned, that is cheating! It remembers them.'],['🎁','A real test uses new cards. Today: can it fly, or not?']],
  game:{type:'ml',bk:['Y','N'],steps:[{do:'sort',cards:['eagle','eleph','bird','cow','fly','fish','bee','dog']},{do:'train'},{do:'test',cards:['eagle','cow','bird','fish'],tag:'A'},{do:'say',t:'All correct! But that is cheating. It saw these cards before. Now the real test!'},{do:'test',cards:['owl','turtle','penguin','monkey','hen','duck'],tag:'B'},{do:'say',t:'Penguins and chickens have wings and feathers. But they cannot really fly! The robot only looks at the shape. The test found the mistake!',pic:'🐧🐔'},{do:'compare',a:'Cheat test',b:'Real test'}]},
  quiz:[['A real test uses…',[['🆕','New cards',1],['🔁','Old cards it saw']]],['Why did the robot say a penguin can fly?',[['🪶','It has wings and feathers',1],['🍕','It is hungry']]],['What do we call checking the robot?',[['📝','Test',1],['🎨','Paint']]]]},
-{id:6,icon:'🏆',title:'The big mission',word:{en:'Model',ar:'The robot\'s brain after training',pic:'🧠✨',say:'Model. The robot brain after training.'},
- ask:'Tell me step by step: how did you make your robot?',lab:['🐬','Sea Finder'],boss:1,
+{id:6,icon:'🏆',title:'The big mission',word:W('Model','The robot\'s brain after training','🧠✨','Model. The robot brain after training.'),
+ more:[W('Automation','A machine does a job by itself','⚙️🔄','Automation. A machine does a job by itself, again and again.')],
+ ask:'Tell me step by step: how did you make your robot?',lab:['🐬','Sea Finder'],
  story:[['🏆','This is the big mission, Ali! You will train the robot by yourself.'],['🌊🌳','The robot must know: does this animal live in the sea, or on land?'],['🧠','After training, the robot has a new brain. We call it a model.']],
  game:{type:'ml',bk:['S','L'],steps:[{do:'sort',cards:['dolphin','lion','octo','ele2','tropic','monk2','crab','rabbit'],nohint:1},{do:'train'},{do:'test',cards:['shark','giraffe','whale','horse'],tag:'A'}]},
  quiz:[['What is a model?',[['🧠','The robot brain after training',1],['🚗','A car']]],['First step to make A I?',[['🃏','Collect examples (data)',1],['🎂','Eat cake']]],['Who trained the robot?',[['🦸','Me!',1],['🧙','A wizard']]]]}
-];
-const WORLDS=[['📊','World 2: Data','Count, sort and draw charts'],['🧩','World 3: Patterns','Find the hidden rule'],['💬','World 4: Words and chatbots','How computers understand words'],['🛠️','World 5: Make your own AI','Code and train it yourself']];
-const UI={pick:'Tap a card. Then tap the right basket.',train:'Press the Train button!',training:'Learning… learning…',judge:'Is the robot right or wrong?',robotRight:'Yay! I got it right!',robotWrong:'Oops! I made a mistake.',yay:'Great job!',oops:'Look again, champ.',fix:'Find the cards in the wrong basket. Tap them.',found:'You found it! Great detective.',notWrong:'This card is in the right place.',quizIntro:'Question time! Listen and tap the answer.',end:'You finished the lesson! The robot is smarter because of you.',rest:'Stop for today? Or play more?',nameAsk:'I am a little robot. I don\'t know anything yet. You will teach me! Pick a name for me.',hello:'Hi Ali!',newWord:'New word!',score:'Score',mapHi:'Tap the shining stop.',cert:'Well done, Ali! You are a little A I engineer!'};
+]},
 
-/* ---------- storage ---------- */
+{n:2,title:'World 2: Data Detective 📊',lessons:[
+{id:'w2-1',icon:'🔢',title:'Count it',word:W('Dataset','A big group of data','🗃️','Dataset. A big group of data, all together.'),
+ more:[W('Pixel','A tiny dot of color in a picture','🟥','Pixel. A tiny dot of color. Pictures are made of many pixels.'),W('Bit','The smallest piece of computer data: 0 or 1','0️⃣1️⃣','Bit. The smallest piece of computer data. It is zero or one.'),W('Database','A place where computers keep data','🗄️','Database. A place where computers keep data safe.')],
+ ask:'What is data? Can you count something at home?',
+ story:[['🔢','Data is facts we collect. First, we count!'],['🍎🍌','Look at the picture. How many of each one?'],['📝','Counting carefully is the first job of a data scientist.']],
+ game:[{type:'count',items:[['🍎',4],['🍌',3],['🍇',5]]},{type:'count',items:[['🐶',3],['🐟',6],['🐦',2]]}],
+ quiz:[['3 apples and 2 apples. How many apples?',[['5️⃣','Five',1],['4️⃣','Four'],['6️⃣','Six']]],['Data is…',[['📋','Facts we collect',1],['🍕','Food']]]]},
+{id:'w2-2',icon:'📊',title:'Make a bar chart',word:W('Chart','A picture of numbers','📊','Chart. A picture that shows numbers.'),
+ ask:'Why is a chart easier than a list of numbers?',
+ story:[['📊','A bar chart shows numbers as bars. A tall bar means a big number.'],['🧱','Each block is one. Count the number, then build the bar.']],
+ game:[{type:'bars',data:[['🍎',3],['🍌',5],['🍇',2],['🍓',4]]},{type:'bars',data:[['⚽',6],['🏀',3],['🎾',1]]}],
+ quiz:[['A tall bar means…',[['⬆️','A big number',1],['⬇️','A small number']]],['Why do we use a chart?',[['👀','To see numbers fast',1],['🎨','To paint']]]]},
+{id:'w2-3',icon:'🔍',title:'Read a chart',word:W('Insight','Something new we learn from data','💡','Insight. Something new we learn from data.'),
+ ask:'Which pet is the most popular? How did you know?',
+ story:[['🔍','Data scientists read charts and find answers.'],['🐶🐱','Kids voted for their favorite pet. Let\'s read the chart!']],
+ game:{type:'pick',chart:[['🐶',6],['🐱',4],['🐟',2],['🐰',3]],rounds:[{q:'Which pet has the most votes?',o:[['🐶','Dog',1],['🐱','Cat'],['🐰','Rabbit']]},{q:'Which pet has the fewest votes?',o:[['🐟','Fish',1],['🐶','Dog'],['🐰','Rabbit']]},{q:'How many votes for cat?',o:[['4️⃣','Four',1],['3️⃣','Three'],['6️⃣','Six']]},{q:'How many more votes for dog than cat?',o:[['2️⃣','Two',1],['1️⃣','One'],['3️⃣','Three']]}]},
+ quiz:[['An insight is…',[['💡','Something new we learn',1],['🍦','Ice cream']]],['The longest bar shows…',[['🏆','The most',1],['🐜','The least']]]]},
+{id:'w2-4',icon:'↕️',title:'Sort and order',word:W('Sort','Put things in order','↕️','Sort. Put things in order, like small to big.'),
+ ask:'Can you sort your toys from small to big?',
+ story:[['↕️','Computers sort data all the time. Small to big. A to Z.'],['🐭🐘','Tap from the smallest to the biggest!']],
+ game:{type:'order',rounds:[{q:'Smallest animal to biggest animal.',items:[['🐭','mouse'],['🐱','cat'],['🐶','dog'],['🐴','horse'],['🐘','elephant']]},{q:'Smallest number to biggest number.',items:[['1','one'],['2','two'],['4','four'],['7','seven'],['9','nine']]},{q:'Smallest fruit to biggest fruit.',items:[['🫐','blueberry'],['🍓','strawberry'],['🍎','apple'],['🍉','watermelon']]}]},
+ quiz:[['Sort small to big: which comes first?',[['🐭','Mouse',1],['🐘','Elephant']]],['Computers sort data to…',[['🔎','Find things fast',1],['😴','Sleep']]]]},
+{id:'w2-5',icon:'🏆',title:'Mission: class survey',word:W('Survey','Asking many people the same question','🗳️','Survey. We ask many people the same question and collect the answers.'),
+ more:[W('Big Data','A very, very big amount of data','🌊🗂️','Big data. A very, very big amount of data, too much for people to count.')],
+ ask:'Make a survey at home: ask everyone their favorite fruit!',
+ story:[['🗳️','Your class voted for their favorite fruit. Each card is one vote.'],['🕵️','You are the data detective! Count, make a chart, and find the winner.']],
+ game:[{type:'count',items:[['🍎',5],['🍌',3],['🍉',7],['🍓',4]]},{type:'bars',data:[['🍎',5],['🍌',3],['🍉',7],['🍓',4]]},{type:'pick',chart:[['🍎',5],['🍌',3],['🍉',7],['🍓',4]],rounds:[{q:'Which fruit won?',o:[['🍉','Watermelon',1],['🍎','Apple'],['🍓','Strawberry']]},{q:'Which fruit got the fewest votes?',o:[['🍌','Banana',1],['🍓','Strawberry']]},{q:'How many kids voted in all?',o:[['1️⃣9️⃣','Nineteen',1],['1️⃣7️⃣','Seventeen']],show:'5 + 3 + 7 + 4 = ?'}]}],
+ quiz:[['A survey is…',[['🗳️','Asking many people a question',1],['🏃','A race']]],['First step in a survey?',[['🙋','Collect answers',1],['📊','Draw the chart']]]]}
+]},
+
+{n:3,title:'World 3: Pattern Power 🧩',lessons:[
+{id:'w3-1',icon:'🔁',title:'What comes next?',word:W('Pattern','Something that repeats','🔁','Pattern. Something that repeats again and again.'),
+ ask:'Can you find a pattern at home? Tiles, clothes, music?',
+ story:[['🔁','A pattern repeats again and again.'],['🔴🔵🔴🔵','Red, blue, red, blue. What comes next? Red!'],['🤖','A I is very good at finding patterns. So are you!']],
+ game:{type:'pick',rounds:[{q:'What comes next?',show:'🍎🍌🍎🍌🍎❓',o:[['🍌','Banana',1],['🍎','Apple'],['🍇','Grapes']]},{q:'What comes next?',show:'🔴🔴🔵🔴🔴🔵🔴🔴❓',o:[['🔵','Blue',1],['🔴','Red'],['🟢','Green']]},{q:'What comes next?',show:'⭐🌙🌙⭐🌙🌙⭐❓',o:[['🌙','Moon',1],['⭐','Star'],['☀️','Sun']]},{q:'What comes next?',show:'🐶🐱🐭🐶🐱❓',o:[['🐭','Mouse',1],['🐶','Dog'],['🐱','Cat']]},{q:'What comes next?',show:'⬆️➡️⬇️⬅️⬆️❓',o:[['➡️','Right',1],['⬇️','Down'],['⬅️','Left']]}]},
+ quiz:[['A pattern is something that…',[['🔁','Repeats',1],['💥','Breaks']]],['Who is good at finding patterns?',[['🤖','A I and me',1],['🪨','A rock']]]]},
+{id:'w3-2',icon:'🔢',title:'Number patterns',word:W('Sequence','Things in an order with a rule','🔢','Sequence. Things in an order that follow a rule.'),
+ ask:'Count by twos with him: 2, 4, 6… how far can he go?',
+ story:[['🔢','Numbers can make patterns too. Like on your abacus!'],['➕','2, 4, 6, 8. Each time, add two.']],
+ game:{type:'pick',rounds:[{q:'What comes next? Add two each time.',show:'2, 4, 6, 8, ❓',o:[['🔟','Ten',1],['9️⃣','Nine'],['🔢','Twelve']]},{q:'What comes next?',show:'5, 10, 15, ❓',o:[['2️⃣0️⃣','Twenty',1],['1️⃣6️⃣','Sixteen'],['2️⃣5️⃣','Twenty five']]},{q:'What comes next?',show:'1, 3, 5, 7, ❓',o:[['9️⃣','Nine',1],['8️⃣','Eight'],['🔟','Ten']]},{q:'What comes next?',show:'10, 9, 8, 7, ❓',o:[['6️⃣','Six',1],['5️⃣','Five'],['8️⃣','Eight']]},{q:'Bonus! What comes next?',show:'1, 2, 4, 8, ❓',o:[['1️⃣6️⃣','Sixteen',1],['🔟','Ten'],['1️⃣2️⃣','Twelve']]}]},
+ quiz:[['2, 4, 6, 8. What is the rule?',[['➕','Add two',1],['➖','Take away one']]],['A sequence is…',[['🔢','Things in order with a rule',1],['🍝','Spaghetti']]]]},
+{id:'w3-3',icon:'🕵️',title:'Odd one out',word:W('Outlier','One that does not fit','🦄','Outlier. One that does not fit with the others.'),
+ ask:'Show him 4 things where one does not fit. Can he find it?',
+ story:[['🕵️','In data, sometimes one thing does not fit. We call it an outlier.'],['🍎🍌🚗','Apple, banana, car. Which one does not fit? The car!']],
+ game:{type:'pick',rounds:[{q:'Which one does not fit?',o:[['🍎','Apple'],['🍌','Banana'],['🍇','Grapes'],['🚗','Car',1]]},{q:'Which one does not fit?',o:[['🐶','Dog'],['🐱','Cat'],['🌳','Tree',1],['🐭','Mouse']]},{q:'Which one does not fit?',o:[['2️⃣','Two'],['4️⃣','Four'],['7️⃣','Seven',1],['6️⃣','Six']]},{q:'Which one does not fit?',o:[['🔴','Red circle'],['🟥','Red square'],['🟦','Blue square',1],['❤️','Red heart']]},{q:'Which one does not fit?',o:[['🦅','Eagle'],['🐦','Bird'],['🦋','Butterfly'],['🐟','Fish',1]]}]},
+ quiz:[['An outlier is…',[['🦄','One that does not fit',1],['👯','Two that are the same']]],['2, 4, 7, 6. Which is the outlier?',[['7️⃣','Seven',1],['4️⃣','Four']]]]},
+{id:'w3-4',icon:'🔀',title:'If… then…',word:W('If-Then','A rule the computer follows','🔀','If then. A rule the computer follows. If this happens, then do that.'),
+ more:[W('Input','What goes into the computer','📥','Input. What goes into the computer.'),W('Output','What comes out of the computer','📤','Output. What comes out of the computer.')],
+ ask:'Play "If-Then" at home: IF I clap, THEN you jump!',
+ story:[['🔀','Computers follow rules. IF something is true, THEN do something.'],['🌧️☂️','IF it rains, THEN take an umbrella.'],['🤖','Follow the rule and sort the cards!']],
+ game:[{type:'sort',rule:'IF it is an animal, go left. ELSE, go right.',bk:[['🐾','Animal'],['📦','Not an animal']],cards:[['🐶','dog',0],['🍎','apple',1],['🐱','cat',0],['🚗','car',1],['🐟','fish',0],['⚽','ball',1]]},{type:'sort',rule:'IF the number is bigger than 5, go left. ELSE, go right.',bk:[['⬆️','Bigger than 5'],['⬇️','5 or less']],cards:[['3','three',1],['8','eight',0],['6','six',0],['1','one',1],['9','nine',0],['4','four',1]]}],
+ quiz:[['IF it rains, THEN…',[['☂️','Take an umbrella',1],['🕶️','Wear sunglasses']]],['IF a number is bigger than 5, go left. Where does 7 go?',[['👈','Left',1],['👉','Right']]]]},
+{id:'w3-5',icon:'🔐',title:'Mission: secret rule',word:W('Machine Learning','The computer finds the rule by itself','🧠🔐','Machine learning. The computer looks at examples and finds the rule by itself.'),
+ more:[W('Neural Network','A computer brain made of many tiny parts','🕸️','Neural network. A computer brain made of many tiny parts working together.')],
+ ask:'Make a secret rule and let him guess it from examples.',
+ story:[['🔐','The robot has a secret rule. Look at the examples. Find the rule!'],['✅❌','Green tick cards follow the rule. Red cross cards do not.'],['🧠','Finding a rule from examples is what machine learning does!']],
+ game:{type:'pick',rounds:[{q:'What is the secret rule?',show:'<div class="cards"><span>✅🍎</span><span>✅🍓</span><span>✅🍒</span><span>✅🌹</span><span>❌🍌</span><span>❌🥦</span></div>',o:[['🔴','Red things',1],['🍏','Fruit'],['⚪','Round things']]},{q:'What is the secret rule?',show:'<div class="cards"><span>✅2</span><span>✅4</span><span>✅8</span><span>✅10</span><span>❌3</span><span>❌7</span></div>',o:[['✌️','Even numbers',1],['🤏','Small numbers'],['🔟','Numbers with zero']]},{q:'What is the secret rule?',show:'<div class="cards"><span>✅🦅</span><span>✅🐦</span><span>✅🦋</span><span>✅🐝</span><span>❌🐟</span><span>❌🐘</span></div>',o:[['🪽','They can fly',1],['🐾','They are animals'],['🌊','They live in water']]}]},
+ quiz:[['Machine learning means the computer…',[['🔎','Finds the rule from examples',1],['🎲','Guesses with no examples']]],['To find a rule, we need…',[['🃏','Many examples',1],['🎈','A balloon']]]]}
+]},
+
+{n:4,title:'World 4: Words, Chatbots & APIs 💬',lessons:[
+{id:'w4-1',icon:'💬',title:'How a chatbot works',word:W('Chatbot','A computer you can talk to','💬🤖','Chatbot. A computer program you can talk to.'),
+ ask:'What did your chatbot say when it did not know the answer?',lab:['💬','First Chatbot'],
+ story:[['💬','A chatbot is a computer you can talk to.'],['🔑','A simple chatbot looks for key words. Hello! Then it says: Hi there!'],['🤖','You will teach the robot what to say.']],
+ game:{type:'chat',qs:[{q:'Hello!',o:[['Hi there! 👋',1],['Go away! 😠',0]]},{q:'What is your favorite food?',o:[['Batteries! 🔋',1],['Pizza! 🍕',1]]},{q:'Tell me a joke!',o:[['Why did the robot go to school? To get smarter! 😄',1],['No. 😒',0]]},{q:'Bye!',o:[['Bye bye, see you soon! 👋',1],['Whatever. 🙄',0]]}],unknown:'What is the weather today?'},
+ quiz:[['A chatbot is…',[['💬','A computer you can talk to',1],['🐦','A bird']]],['The chatbot did not know the weather. Why?',[['🙈','Nobody taught it',1],['😴','It was sleeping']]]]},
+{id:'w4-2',icon:'😊',title:'Happy or sad?',word:W('Sentiment','The feeling in words','😊😢','Sentiment. The feeling inside words. Happy or sad.'),
+ ask:'Say a sentence. Is it happy or sad?',
+ story:[['😊😢','Words can be happy or sad. A I can learn to find the feeling.'],['🍦','I love ice cream is happy. My ice cream fell is sad.']],
+ game:{type:'sort',txt:1,bk:[['😊','Happy'],['😢','Sad']],cards:[['🧸','I love my toy',0],['⚽','I lost my ball',1],['🎂','This cake is yummy',0],['🤒','I feel sick',1],['🏆','We won the game',0],['🍦','My ice cream fell',1]]},
+ quiz:[['"We won the game!" is…',[['😊','Happy',1],['😢','Sad']]],['Sentiment means…',[['💗','The feeling in words',1],['🔢','A number']]]]},
+{id:'w4-3',icon:'🔮',title:'Guess the next word',word:W('Language Model','AI that guesses the next word','📝🔮','Language model. An A I that learned from many words, and guesses the next word.'),
+ more:[W('Generative AI','AI that makes new things: words, pictures, music','🎨🤖','Generative A I. A I that makes new things, like stories, pictures and music.'),W('Prompt','What you say or type to the AI','⌨️','Prompt. What you say or type to the A I.')],
+ ask:'Start a sentence and let him finish it, like a language model.',
+ story:[['🔮','Big A I chatbots play a game: guess the next word!'],['📚','They read many, many books. So they know which word usually comes next.'],['🦷','I brush my… teeth! You know it too!']],
+ game:{type:'pick',rounds:[{q:'I brush my…',o:[['🦷','teeth',1],['🚗','car']]},{q:'The cat says…',o:[['🐱','meow',1],['🐄','moo']]},{q:'Good morning! The sun is…',o:[['☀️','hot',1],['🧊','cold']]},{q:'One, two,…',o:[['3️⃣','three',1],['🔵','blue']]},{q:'I drink…',o:[['🥛','milk',1],['🪨','rocks']]}]},
+ quiz:[['A language model guesses the…',[['➡️','Next word',1],['🌦️','Weather']]],['What you type to the A I is called…',[['⌨️','A prompt',1],['🍕','A pizza']]]]},
+{id:'w4-4',icon:'🛡️',title:'Be safe with AI',word:W('Privacy','Keeping your secrets safe','🔒','Privacy. Keeping your secrets safe.'),
+ more:[W('Internet','Computers all over the world, joined together','🌐','Internet. Computers all over the world, joined together.')],
+ ask:'What should we never tell a chatbot?',
+ story:[['🛡️','A I is smart, but it can make mistakes. Always check with a grown up.'],['🔒','Never tell a chatbot your secrets. Like your address or password.']],
+ game:[{type:'sort',txt:1,bk:[['👍','OK to share'],['🔒','Keep secret']],cards:[['🎨','My favorite color',0],['🏠','My home address',1],['🔑','My password',1],['🐶','I like dogs',0],['📞','My phone number',1],['⚽','My favorite game',0]]},{type:'pick',rounds:[{q:'The chatbot says the sun is cold. What do you do?',o:[['🙋','Ask a grown up or check',1],['✅','Believe it']]},{q:'A chatbot asks for your password. What do you do?',o:[['🙅','Say no and tell a grown up',1],['🔑','Give it']]}]}],
+ quiz:[['Can A I make mistakes?',[['👍','Yes',1],['👎','No']]],['Your address is…',[['🔒','A secret',1],['📢','For everyone']]]]},
+{id:'w4-5',icon:'🔌',title:'How apps talk: API',word:W('API','How apps talk to each other','🔌📱','A P I. Application Programming Interface. It is how apps talk to each other.'),
+ more:[W('Request','When an app asks for something','📨','Request. When an app asks the A P I for something.'),W('Response','The answer that comes back','📬','Response. The answer the A P I sends back.'),W('App','A program on a phone or computer','📱','App. A program on a phone or computer.')],
+ ask:'Who is like the API in a restaurant?',
+ story:[['📱','Apps need help from other apps. A weather app needs the weather.'],['🍽️','An A P I is like a waiter. You ask the waiter. The waiter asks the kitchen. Then he brings your food.'],['🔌','Your app sends a request to the A P I. The A P I brings back a response.']],
+ game:{type:'pick',rounds:[{q:'In the restaurant, who is like the A P I?',show:'🙋 ➡️ 🤵 ➡️ 👨‍🍳',o:[['🤵','The waiter',1],['👨‍🍳','The cook'],['🍔','The food']]},{q:'You want the weather. Which A P I do you ask?',o:[['☁️','Weather A P I',1],['🎵','Music A P I']]},{q:'Your game needs a picture of a cat. Which A P I?',o:[['🖼️','Picture A P I',1],['🗺️','Map A P I']]},{q:'Your app needs the way to school. Which A P I?',o:[['🗺️','Map A P I',1],['🍔','Food A P I']]},{q:'The app asks. The A P I answers. The answer is called…',o:[['📬','A response',1],['📨','A request']]}]},
+ quiz:[['An A P I is like…',[['🤵','A waiter',1],['🛏️','A bed']]],['When your app asks the A P I, that is a…',[['📨','Request',1],['📬','Response']]]]},
+{id:'w4-6',icon:'🏆',title:'Mission: your chatbot',word:W('Cloud','Big computers far away that you use on the internet','☁️💻','Cloud. Big computers far away that you use on the internet.'),
+ more:[W('Server','A strong computer that sends answers to other computers','🖥️','Server. A strong computer that answers other computers over the internet.')],
+ ask:'Ask his chatbot "Who made you?" What did it say?',lab:['🤖','Ali\'s Chatbot'],
+ story:[['🏆','Mission! Build your own chatbot. It will know about A I.'],['💬','Pick good answers. Then talk to your chatbot!']],
+ game:{type:'chat',qs:[{q:'Who made you?',o:[['Ali made me! 🦸',1],['I don\'t know. 🤷',0]]},{q:'What is A I?',o:[['A machine that learns from examples! 🧠',1],['A kind of cake. 🎂',0]]},{q:'What is an A P I?',o:[['It helps apps talk, like a waiter! 🤵',1],['A kind of fish. 🐟',0]]},{q:'How do you learn?',o:[['From lots of data! 🗂️',1],['I never learn. 😴',0]]},{q:'Are you always right?',o:[['No, I can make mistakes. Check with a grown up! 🙋',1],['Yes, always! 😎',0]]}],unknown:'What did I eat today?'},
+ quiz:[['Your chatbot knows only…',[['📚','What you taught it',1],['🌍','Everything']]],['Is a chatbot always right?',[['👎','No',1],['👍','Yes']]]]}
+]},
+
+{n:5,title:'World 5: Code & Build 🛠️',lessons:[
+{id:'w5-1',icon:'➡️',title:'Robot steps',word:W('Algorithm','A list of steps to do a job','📋➡️','Algorithm. A list of steps to do a job.'),
+ more:[W('Hardware','The parts of a computer you can touch','🖱️⌨️','Hardware. The parts of a computer you can touch, like the screen and keyboard.'),W('Software','The programs inside the computer','💿','Software. The programs inside the computer. You cannot touch them.'),W('Code','Instructions a computer understands','💻','Code. Instructions that a computer understands.'),W('Program','A full set of code that does a job','📜','Program. A full set of code that does a job.')],
+ ask:'Give him steps to walk to the kitchen. That is an algorithm!',
+ story:[['📋','An algorithm is a list of steps. Like a recipe!'],['⭐','Give the robot steps to get the star. Then press Run.']],
+ game:{type:'grid',levels:[{n:4,s:[0,0],t:[0,3],w:[]},{n:4,s:[0,0],t:[2,2],w:[]},{n:4,s:[0,0],t:[3,3],w:[[1,1],[2,1],[0,2]]}]},
+ quiz:[['An algorithm is…',[['📋','A list of steps',1],['🎲','A game of luck']]],['Steps must be in the right…',[['🔢','Order',1],['🎨','Color']]]]},
+{id:'w5-2',icon:'🔁',title:'Loops',word:W('Loop','Do the same steps again','🔁','Loop. Do the same steps again and again.'),
+ ask:'Clap, clap, jump, three times. That is a loop!',
+ story:[['🔁','A loop repeats steps. It makes code short.'],['🪜','Right, down. Right, down. Right, down. That is right, down, three times!'],['🤖','Use only a few steps, and pick how many times to repeat!']],
+ game:{type:'grid',levels:[{n:4,s:[0,0],t:[3,3],w:[],max:2,rep:1,say:'Use only two steps, and repeat!'},{n:5,s:[0,0],t:[0,4],w:[],max:2,rep:1,say:'Use only two steps, and repeat!'},{n:5,s:[4,0],t:[1,3],w:[],max:2,rep:1,say:'Use only two steps, and repeat!'}]},
+ quiz:[['A loop…',[['🔁','Repeats steps',1],['🛑','Stops the robot']]],['Right, right, right. With a loop, it is…',[['➡️','Right, three times',1],['⬅️','Left, one time']]]]},
+{id:'w5-3',icon:'🐞',title:'Find the bug',word:W('Bug','A mistake in code','🐞','Bug. A mistake in the code.'),
+ more:[W('Debug','Find and fix the mistake','🔧','Debug. Find the mistake and fix it.')],
+ ask:'What is a bug? How did you fix it?',
+ story:[['🐞','A bug is a mistake in code. The robot does exactly what the code says, even if it is wrong!'],['🔧','Run the code. See where it goes wrong. Tap the wrong arrow to fix it.']],
+ game:{type:'grid',levels:[{n:4,s:[0,0],t:[0,3],w:[],fix:['R','R','D']},{n:4,s:[0,0],t:[2,2],w:[],fix:['R','D','L','D']},{n:4,s:[3,0],t:[0,3],w:[[2,1]],fix:['U','U','R','R','D','R']}]},
+ quiz:[['A bug is…',[['🐞','A mistake in code',1],['🍰','A dessert']]],['To debug means…',[['🔧','Find and fix the mistake',1],['🐜','Catch insects']]]]},
+{id:'w5-4',icon:'🧪',title:'Free Lab',word:W('Experiment','Try, test, and learn','🧪','Experiment. We try something, test it, and learn.'),
+ more:[W('Sensor','A part that feels the world, like eyes or ears for robots','📡','Sensor. A part that helps a robot see, hear or feel.')],
+ ask:'Did the robot do better with more cards or fewer cards?',
+ story:[['🧪','This is your lab! You are the scientist.'],['🃏','Pick a topic. Teach the robot with some cards. Then the robot takes a test with the other cards.'],['📈','Try again with more cards. Does the score go up?']],
+ game:{type:'lab'},
+ quiz:[['An experiment means…',[['🧪','Try, test and learn',1],['🛌','Go to bed']]],['More good examples usually make the robot…',[['🚀','Smarter',1],['🐢','Slower']]]]},
+{id:'w5-5',icon:'🏆',title:'Final mission',word:W('AI Engineer','A person who builds AI','👩‍💻🦸','A I engineer. A person who builds A I. Like you!'),
+ ask:'Ask him to teach YOU what AI, data, model and API mean.',
+ story:[['🏆','Final mission, Ali! Use everything you learned.'],['🔁','Use steps and loops to get the star!']],
+ game:[{type:'grid',levels:[{n:5,s:[0,0],t:[4,4],w:[[0,2],[2,0],[1,2]],max:2,rep:1,say:'Two steps and a loop!'},{n:5,s:[4,0],t:[0,4],w:[[3,0],[4,2],[1,3]]}]},{type:'pick',rounds:[{q:'Data, training, test. What do we get at the end?',o:[['🧠','A model',1],['🍕','A pizza']]},{q:'How do apps talk to each other?',o:[['🔌','With an A P I',1],['📮','With a letter']]},{q:'A list of steps is…',o:[['📋','An algorithm',1],['🎵','A song']]}]}],
+ quiz:[['Who builds A I?',[['🦸','An A I engineer, like me!',1],['🧙','A wizard']]],['What is the most important thing to make good A I?',[['🗂️','Good data',1],['🎨','Nice colors']]]]}
+]}
+];
+const ALL_LESSONS=WORLDS.flatMap(w=>w.lessons.map(l=>(l.world=w.n,l)));
+
+const UI={pick:'Tap a card. Then tap the right basket.',train:'Press the Train button!',training:'Learning… learning…',judge:'Is the robot right or wrong?',robotRight:'Yay! I got it right!',robotWrong:'Oops! I made a mistake.',yay:'Great job!',oops:'Look again, champ.',fix:'Find the cards in the wrong basket. Tap them.',found:'You found it! Great detective.',notWrong:'This card is in the right place.',quizIntro:'Question time! Listen and tap the answer.',end:'You finished the lesson! The robot is smarter because of you.',rest:'Stop for today? Or play more?',nameAsk:'I am a little robot. I don\'t know anything yet. You will teach me! Pick a name for me.',hello:'Hi Ali!',newWord:'New word!',score:'Score',mapHi:'Tap the shining stop.',cert:'Well done, Ali! You are a little A I engineer!',
+ count:'Count each one. Tap plus or minus. Then press Check.',countOk:'Great counting!',countBad:'Count again, carefully.',
+ bars:'Make each bar the right size. Tap plus or minus. Then press Check.',barsOk:'Great chart!',
+ order:'Tap them in order. Start with the smallest.',
+ chatTeach:'Pick a good answer for the robot.',notKind:'That is not kind. Pick a nice answer.',chatNow:'Now talk to your robot! Tap a question.',dontKnow:'Sorry, I don\'t know that. Nobody taught me!',
+ grid:'Give the robot steps. Then press Run.',gridWin:'You did it! The robot got the star!',gridBug:'Oops! A bug. Try again.',fixBug:'This code has a bug. Press Run to see it. Tap a wrong arrow to change it.',
+ labPick:'Pick a topic for your robot.',labSort:'Teach the robot with some cards. Then press Train.',labDone:'Here is the test! More good examples make a smarter robot.',
+ moreWords:'More words!',worldDone:'You finished this world! A new world is open!',final:'Amazing, Ali! You finished all five worlds. You are a young A I builder!',
+ wordGame:'Which word matches? Listen and tap.'};
+
+/* ================= STORAGE ================= */
 const KEY='ali-ai-v1';
 let S={name:null,stars:{},done:{},lab:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
-/* ---------- voice ---------- */
-let MANIFEST=null,cur=null;
+/* ================= VOICE ================= */
+let MANIFEST=null,cur=null,arVoice=null;
 fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(m=>MANIFEST=m).catch(()=>{});
-let arVoice=null;
 const pickVoice=()=>{const v=speechSynthesis.getVoices();arVoice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 const hash=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
+const HEARD=new Set();
+const clean=t=>t.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').replace(/\s+/g,' ').trim();
 function speak(t){
+  t=clean(t);HEARD.add(t);
   return new Promise(res=>{
     stopVoice();
     const f=MANIFEST&&MANIFEST[hash(t)];
@@ -251,89 +463,119 @@ function speak(t){
   });
 }
 function stopVoice(){if(cur){cur.pause();cur=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
+window.HEARD=HEARD;
 
-/* ---------- helpers ---------- */
+/* ================= HELPERS ================= */
 const $=i=>document.getElementById(i);
-const sayBtn=t=>`<button class="say" data-say="${t}" aria-label="Listen">🔊</button>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}});
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Listen">🔊</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
 function botSVG(){return `<rect x="56" y="6" width="8" height="16" rx="4" fill="#ff7a00"/><circle cx="60" cy="8" r="7" fill="#ffd23f"/><rect x="18" y="22" width="84" height="66" rx="22" fill="#fff" stroke="#1b1f3b" stroke-width="4"/><rect x="28" y="34" width="64" height="38" rx="14" fill="#1b1f3b"/><circle cx="46" cy="53" r="8" fill="#4cc9f0"/><circle cx="74" cy="53" r="8" fill="#4cc9f0"/><circle cx="48" cy="50" r="3" fill="#fff"/><circle cx="76" cy="50" r="3" fill="#fff"/><path d="M48 80q12 7 24 0" stroke="#ff7a00" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="44" width="10" height="22" rx="5" fill="#ff7a00"/><rect x="102" y="44" width="10" height="22" rx="5" fill="#ff7a00"/><rect x="38" y="90" width="44" height="22" rx="10" fill="#4cc9f0" stroke="#1b1f3b" stroke-width="4"/>`}
 const bot=()=>`<svg viewBox="0 0 120 120">${botSVG()}</svg>`;
+const head=t=>`<div class="bot-row">${bot()}<div class="bubble">${esc(t)} ${sayBtn(t)}</div></div>`;
 const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
 function confetti(){const c=$('confetti');c.innerHTML=Array.from({length:30},()=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*.8}s">${['⭐','🎉','✨','🤖'][Math.floor(Math.random()*4)]}</i>`).join('');setTimeout(()=>c.innerHTML='',3200)}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function show(id){for(const s of ['welcome','map','lesson'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(id){for(const s of ['welcome','map','lesson','words'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
+const worldOpen=n=>n===1||WORLDS[n-2].lessons.every(l=>S.done[l.id]);
+const wrongLine=o=>UI.oops;
 
-/* ---------- welcome ---------- */
+/* ================= WELCOME ================= */
 function welcome(){
   show('welcome');$('welcomeBot').innerHTML=botSVG();
-  $('welcomeTxt').innerHTML='Hi Ali! 👋 Pick my name '+sayBtn(UI.hello+' '+UI.nameAsk);
+  $('welcomeTxt').innerHTML='Hi Ali! 👋 Pick my name '+sayBtn('Hi Ali! I am a little robot. I don\'t know anything yet. You will teach me! Pick a name for me.');
   $('names').innerHTML=NAMES.map((x,i)=>`<button data-n="${i}"><span>${x.e}</span>${x.n}</button>`).join('');
   $('names').onclick=async e=>{const b=e.target.closest('[data-n]');if(!b)return;S.name=NAMES[b.dataset.n].n;save();confetti();await speak('Yay! My name is '+S.name+'. Thank you, Ali!');drawMap()};
 }
 
-/* ---------- map ---------- */
+/* ================= MAP ================= */
 function drawMap(){
   show('map');stopVoice();$('hdr').textContent='Ali and the Robot';$('starCount').textContent=totalStars();
   $('mapBot').innerHTML=botSVG();$('botName').textContent=S.name||'Robot';
-  $('accs').textContent=LESSONS.filter(l=>S.done[l.id]).map(l=>ACC[l.id-1]).join('');
-  const next=LESSONS.find(l=>!S.done[l.id]);
-  $('path').innerHTML=LESSONS.map(l=>{const st=S.stars[l.id]||0;const open=S.done[l.id]||l===next;
-    return `<button class="stop ${l===next?'next':''} ${open?'':'locked'}" data-l="${l.id}" ${open?'':'disabled'}><span class="ic">${open?l.icon:'🔒'}</span><span><b>${l.id}. ${l.title}</b><small>${S.done[l.id]?'⭐'.repeat(st)+'☆'.repeat(3-st):''}</small></span></button>`}).join('');
-  $('path').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)startLesson(LESSONS[b.dataset.l-1])};
-  $('shelf').innerHTML=S.lab.length?S.lab.map(m=>`<div class="model"><span>${m[0]}</span>${m[1]}<br><b>${m[2]}</b></div>`).join(''):'<div class="empty">Empty. Train your first robot in lesson 2!</div>';
-  const allDone=LESSONS.every(l=>S.done[l.id]);
-  $('lockedWorlds').innerHTML=WORLDS.map(w=>`<div class="lockw"><span class="ic">${allDone?w[0]:'🔒'}</span><div><b>${w[1]}</b><small>${allDone?'Coming soon! 🔜':w[2]}</small></div></div>`).join('');
-  if(next)speak(UI.mapHi);
+  $('accs').textContent=WORLDS.filter(w=>w.lessons.every(l=>S.done[l.id])).map(w=>'🏅').join('')+(ALL_LESSONS.filter(l=>S.done[l.id]).length?' '+ALL_LESSONS.filter(l=>S.done[l.id]).length+' lessons':'');
+  const next=ALL_LESSONS.find(l=>!S.done[l.id]&&worldOpen(l.world));
+  $('worlds').innerHTML=WORLDS.map(w=>{
+    if(!worldOpen(w.n))return `<div class="world locked"><h2>🔒 ${w.title}</h2><small>Finish World ${w.n-1} to open it.</small></div>`;
+    return `<div class="world w${w.n}"><h2>${w.title}</h2><div class="path">${w.lessons.map((l,i)=>{const st=S.stars[l.id]||0;const open=S.done[l.id]||l===next;
+      return `<button class="stop ${l===next?'next':''}" data-l="${l.id}" ${open?'':'disabled'}><span class="ic">${open?l.icon:'🔒'}</span><span><b>${i+1}. ${l.title}</b><small>${S.done[l.id]?'⭐'.repeat(st)+'☆'.repeat(3-st):''}</small></span></button>`}).join('')}</div></div>`}).join('');
+  $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)startLesson(ALL_LESSONS.find(l=>String(l.id)===b.dataset.l))};
+  $('shelf').innerHTML=S.lab.length?S.lab.map(m=>`<div class="model"><span>${m[0]}</span>${esc(m[1])}<br><b>${esc(m[2])}</b></div>`).join(''):'<div class="empty">Empty. Train your first robot in lesson 2!</div>';
+  if(next){const el=document.querySelector('.stop.next');if(el&&next.world>1)el.scrollIntoView({block:'center'});speak(UI.mapHi)}
 }
 
-/* ---------- lesson runner ---------- */
+/* ================= WORDS BOOK ================= */
+const allWords=()=>ALL_LESSONS.flatMap(l=>[l.word,...(l.more||[])].map(w=>({...w,l})));
+function wordsPage(){
+  show('words');stopVoice();$('hdr').textContent='AI Words';
+  const ws=allWords(),got=ws.filter(w=>S.done[w.l.id]);
+  $('wcount').textContent=`(${got.length} of ${ws.length})`;
+  $('wgrid').innerHTML=ws.map((w,i)=>S.done[w.l.id]?`<button class="wcard" data-w="${i}"><div class="p">${w.pic}</div><b>${esc(w.en)}</b><small>${esc(w.ar)}</small></button>`:`<div class="wcard lk"><div class="p">🔒</div><b>?</b><small>Lesson: ${esc(w.l.title)}</small></div>`).join('');
+  $('wgrid').onclick=e=>{const b=e.target.closest('[data-w]');if(b)speak(ws[b.dataset.w].say)};
+  $('wordGame').disabled=got.length<3;
+  $('wordGame').onclick=()=>wordGame(got);
+}
+function wordGame(got){
+  L={id:'words',title:'Word game',world:0};steps=[{k:'game'}];si=0;show('lesson');$('hdr').textContent='Word game';
+  const rounds=shuffle(got).slice(0,6).map(w=>{const others=shuffle(got.filter(x=>x.en!==w.en)).slice(0,2);return {q:w.ar,o:shuffle([[w.pic,w.en,1],...others.map(x=>[x.pic,x.en])]),intro:UI.wordGame}});
+  runPick({rounds,wordgame:1},$('stage'),()=>{confetti();speak(UI.yay);wordsPage()});
+}
+
+/* ================= LESSON RUNNER ================= */
 let L=null,steps=[],si=0,quizFirst=0;
 function startLesson(l){
   L=l;si=0;quizFirst=0;$('hdr').textContent=l.title;
-  steps=[...l.story.map((s,i)=>({k:'story',s,i})),{k:'game'},{k:'word'},{k:'quiz'},{k:'end'}];
+  const games=Array.isArray(l.game)?l.game:[l.game];
+  steps=[...l.story.map((s,i)=>({k:'story',s,i})),...games.map(g=>({k:'game',g})),{k:'word'},{k:'quiz'},{k:'end'}];
   show('lesson');run();
 }
 function progress(){$('prog').innerHTML=steps.map((s,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}
-function next(){si++;run()}
+function next(){si++;setTimeout(run,0)}
 function run(){
-  progress();const st=steps[si];const g=$('stage');stopVoice();
+  progress();const st=steps[si];const g=$('stage');stopVoice();g.onclick=null;window.scrollTo(0,0);
   if(st.k==='story'){
-    g.innerHTML=`<div class="scene"><div class="pic">${st.s[0]}</div><div class="line">${st.s[1]} ${sayBtn(st.s[1])}</div></div><button class="big" id="nx">${st.i===L.story.length-1?'Let\'s play! 🎮':'Next ▶'}</button>`;
+    g.innerHTML=`<div class="scene"><div class="pic">${st.s[0]}</div><div class="line">${esc(st.s[1])} ${sayBtn(st.s[1])}</div></div><button class="big" id="nx">${st.i===L.story.length-1?'Let\'s play! 🎮':'Next ▶'}</button>`;
     $('nx').onclick=next;speak(st.s[1]);
-  } else if(st.k==='game'){ L.game.type==='sort'?sortGame(g):mlGame(g) }
-  else if(st.k==='word'){
-    const w=L.word;g.innerHTML=`<div class="bubble">${UI.newWord} ${sayBtn(w.say)}</div><div class="word"><div class="pic">${w.pic}</div><div class="en">${w.en}</div><div class="ar">${w.ar}</div></div><button class="big" id="nx">Questions ▶</button>`;
+  } else if(st.k==='game'){ const G=st.g;
+    if(G.type==='sort')sortGame(G,g,next);else if(G.type==='ml')mlGame(G,g,next);else if(G.type==='pick')runPick(G,g,next);
+    else if(G.type==='count')countGame(G,g,next);else if(G.type==='bars')barsGame(G,g,next);else if(G.type==='order')orderGame(G,g,next);
+    else if(G.type==='chat')chatGame(G,g,next);else if(G.type==='grid')gridGame(G,g,next);else if(G.type==='lab')labGame(G,g,next);
+  } else if(st.k==='word'){
+    const w=L.word;
+    g.innerHTML=`<div class="bubble">${UI.newWord} ${sayBtn(w.say)}</div><div class="word"><div class="pic">${w.pic}</div><div class="en">${esc(w.en)}</div><div class="ar">${esc(w.ar)}</div></div>`+
+      (L.more?`<div class="bubble" style="font-size:19px">${UI.moreWords} Tap to listen.</div><div class="more">${L.more.map((m,i)=>`<button data-m="${i}"><span>${m.pic}</span><div><b>${esc(m.en)}</b><small>${esc(m.ar)}</small></div></button>`).join('')}</div>`:'')+
+      `<button class="big" id="nx">Questions ▶</button>`;
+    g.onclick=e=>{const b=e.target.closest('[data-m]');if(b)speak(L.more[b.dataset.m].say)};
     $('nx').onclick=next;speak(UI.newWord+' '+w.say);
   } else if(st.k==='quiz'){ quiz(g,0) }
   else endLesson(g);
 }
 
-/* lesson 1: plain sort */
-function sortGame(g){
-  const ids=Object.keys(L1CARDS);let sel=null,left=[...ids];const got={A:[],M:[]};
-  const draw=()=>{g.innerHTML=`<div class="bot-row">${bot()}<div class="bubble">${UI.pick} ${sayBtn(UI.pick)}</div></div>
-   <div class="baskets">${['A','M'].map(b=>`<button class="basket ${sel?'pick':''}" data-b="${b}"><h4><span>${BK[b][0]}</span>${BK[b][1]}</h4><div class="got">${got[b].map(c=>`<span class="chip">${L1CARDS[c][0]}</span>`).join('')}</div></button>`).join('')}</div>
-   <div class="hand">${left.map(c=>`<button class="cardx ${sel===c?'sel':''}" data-c="${c}">${L1CARDS[c][0]}</button>`).join('')}</div>`};
-  draw();speak(UI.pick);
+/* ---------- generic sort ---------- */
+function sortGame(G,g,done){
+  let left=G.cards.map((c,i)=>i),sel=null;const got=[[],[]];
+  const card=(c,i)=>`<button class="cardx ${sel===i?'sel':''}" data-c="${i}">${c[0]}${G.txt?`<small>${esc(c[1])}</small>`:''}</button>`;
+  const draw=()=>{g.innerHTML=head(UI.pick)+(G.rule?`<div class="rule">${esc(G.rule)} ${sayBtn(G.rule)}</div>`:'')+
+   `<div class="baskets">${G.bk.map((b,bi)=>`<button class="basket ${sel!==null?'pick':''}" data-b="${bi}"><h4><span>${b[0]}</span>${esc(b[1])}</h4><div class="got">${got[bi].map(i=>`<span class="chip">${G.cards[i][0]}</span>`).join('')}</div></button>`).join('')}</div>
+   <div class="hand">${left.map(i=>card(G.cards[i],i)).join('')}</div>`};
+  draw();(G.rule?speak(G.rule):speak(UI.pick));
   g.onclick=async e=>{
     const c=e.target.closest('[data-c]'),b=e.target.closest('[data-b]');
-    if(c){sel=c.dataset.c;draw();speak(L1CARDS[sel][1]);return}
-    if(b&&sel){if(L1CARDS[sel][2]===b.dataset.b){got[b.dataset.b].push(sel);left=left.filter(x=>x!==sel);sel=null;draw();
-        if(!left.length){g.onclick=null;confetti();await speak(UI.yay);next()}else speak(UI.yay)}
+    if(c){sel=+c.dataset.c;draw();speak(G.cards[sel][1]);return}
+    if(b&&sel!==null){if(G.cards[sel][2]===+b.dataset.b){got[+b.dataset.b].push(sel);left=left.filter(x=>x!==sel);sel=null;draw();
+        if(!left.length){g.onclick=null;confetti();await speak(UI.yay);done()}else speak(UI.yay)}
       else{const x=g.querySelector('.cardx.sel');x&&x.classList.add('no');speak(UI.oops)}}
   };
 }
 
-/* machine learning game */
+/* ---------- robot learning (k nearest) ---------- */
 function nn(ex,k){let best=null,bd=1e9;const f=C[k][2];for(const [e,l] of ex){const a=C[e][2];const d=(a[0]-f[0])**2+(a[1]-f[1])**2+(a[2]-f[2])**2;if(d<bd){bd=d;best=l}}return best}
-function mlGame(g){
-  const G=L.game,[b1,b2]=G.bk;let ex=[],trained=[],scores={},k=0;
+function addLab(){if(L.lab){S.lab=S.lab.filter(m=>m[1]!==L.lab[1]);S.lab.push([L.lab[0],L.lab[1],S.name||''])}save()}
+function mlGame(G,g,done){
+  const [b1,b2]=G.bk;let ex=[],trained=[],scores={},k=0;
   const basketsHTML=(pick,fixMode)=>`<div class="baskets">${[b1,b2].map(b=>`<div class="basket ${pick?'pick':''}" data-b="${b}" role="button" tabindex="0"><h4><span>${BK[b][0]}</span>${BK[b][1]}</h4><div class="got">${ex.filter(x=>x[1]===b).map(x=>`<${fixMode?'button':'span'} class="chip ${x[2]?'fixed':''}" data-x="${x[0]}">${C[x[0]][0]}</${fixMode?'button':'span'}>`).join('')}</div></div>`).join('')}</div>`;
-  const head=t=>`<div class="bot-row">${bot()}<div class="bubble">${t} ${sayBtn(t)}</div></div>`;
   const step=async()=>{
-    const s=G.steps[k];if(!s){g.onclick=null;
-      if(L.lab){S.lab=S.lab.filter(m=>m[1]!==L.lab[1]);S.lab.push([L.lab[0],L.lab[1],S.name||''])}save();next();return}
-    g.onclick=null;
+    const s=G.steps[k];g.onclick=null;if(!s){addLab();done();return}
     if(s.do==='set'){ex=s.ex.map(x=>Array.isArray(x)?[x[0],x[1]]:[x,C[x][3]]);k++;step();return}
     if(s.do==='say'){g.innerHTML=head(s.t)+(s.pic?`<div class="scene"><div class="pic">${s.pic}</div></div>`:'')+basketsHTML()+`<button class="big" id="nx">Next ▶</button>`;$('nx').onclick=()=>{k++;step()};speak(s.t);return}
     if(s.do==='sort'){
@@ -377,47 +619,215 @@ function mlGame(g){
       const tA=G.steps.find(q=>q.tag==='A').cards.length,tB=G.steps.find(q=>q.tag==='B').cards.length;
       const t=scores.B>scores.A?'See? The robot is smarter now!':'See the difference?';
       g.innerHTML=head(t)+`<div class="bars"><div class="bar"><span>${s.a}</span><div><i id="ba"></i></div><b>${scores.A}/${tA}</b></div><div class="bar b2"><span>${s.b}</span><div><i id="bb"></i></div><b>${scores.B}/${tB}</b></div></div><button class="big" id="nx">Next ▶</button>`;
-      requestAnimationFrame(()=>{$('ba').style.width=scores.A/tA*100+'%';$('bb').style.width=scores.B/tB*100+'%'});
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ba').style.width=scores.A/tA*100+'%';$('bb').style.width=scores.B/tB*100+'%'}));
       speak(t);$('nx').onclick=()=>{k++;step()};return}
   };
   step();
 }
 
-/* quiz */
+/* ---------- pick (picture questions) ---------- */
+const chartHTML=(data,edit)=>`<div class="chart">${data.map((d,i)=>`<div class="col" data-i="${i}"><span class="num">${d[1]}</span><div class="stack">${'<i></i>'.repeat(d[1])}</div><span class="lbl">${d[0]}</span>${edit?`<button data-up="${i}" aria-label="More">+</button><button data-dn="${i}" aria-label="Less">−</button>`:''}</div>`).join('')}</div>`;
+function runPick(G,g,done){
+  let r=0;
+  const one=()=>{
+    const R=G.rounds[r];if(!R){g.onclick=null;done();return}let first=true;
+    g.innerHTML=head(R.q)+(G.chart?chartHTML(G.chart):'')+(R.show?`<div class="show ${/^[\d,\s❓+=?]+$/.test(R.show)||R.show.startsWith('<')?'':''}">${R.show}</div>`:'')+
+      `<div class="qopts">${R.o.map((o,i)=>`<button data-o="${i}"><span>${o[0]}</span>${esc(o[1])}</button>`).join('')}</div>`;
+    (R.intro&&r===0?speak(R.intro).then(()=>speak(R.q)):speak(R.q));
+    g.onclick=async e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=R.o[b.dataset.o];
+      if(o[2]){g.onclick=null;b.classList.add('right');await speak(UI.yay);r++;one()}
+      else{first=false;b.classList.add('nope');speak(wrongLine(o[1]))}};
+  };
+  one();
+}
+
+/* ---------- count ---------- */
+function countGame(G,g,done){
+  const scene=shuffle(G.items.flatMap(([e,n])=>Array(n).fill(e)));const val=G.items.map(()=>0);let bad=[];
+  const draw=()=>{g.innerHTML=head(UI.count)+`<div class="scenebox">${scene.map(e=>`<span>${e}</span>`).join('')}</div>`+
+    G.items.map((it,i)=>`<div class="crow ${bad.includes(i)?'bad':''}"><span class="e">${it[0]}</span><button data-dn="${i}" aria-label="Less">−</button><b>${val[i]}</b><button data-up="${i}" aria-label="More">+</button></div>`).join('')+
+    `<button class="big green" id="ck">✔ Check</button>`};
+  draw();speak(UI.count);
+  g.onclick=async e=>{const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]');
+    if(u){val[u.dataset.up]=Math.min(20,val[u.dataset.up]+1);bad=[];draw();return}
+    if(d){val[d.dataset.dn]=Math.max(0,val[d.dataset.dn]-1);bad=[];draw();return}
+    if(e.target.closest('#ck')){bad=G.items.map((it,i)=>val[i]===it[1]?-1:i).filter(i=>i>=0);
+      if(!bad.length){g.onclick=null;confetti();await speak(UI.countOk);done()}else{draw();speak(UI.countBad)}}};
+}
+
+/* ---------- bars ---------- */
+function barsGame(G,g,done){
+  const data=G.data.map(d=>[d[0],0]);let bad=[];
+  const draw=()=>{g.innerHTML=head(UI.bars)+`<div class="target">${G.data.map(d=>`<span>${d[0]} ${d[1]}</span>`).join('')}</div>`+chartHTML(data,1)+`<button class="big green" id="ck">✔ Check</button>`;
+    bad.forEach(i=>g.querySelector(`.col[data-i="${i}"]`).classList.add('bad'))};
+  draw();speak(UI.bars);
+  g.onclick=async e=>{const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]');
+    if(u){data[u.dataset.up][1]=Math.min(10,data[u.dataset.up][1]+1);bad=[];draw();return}
+    if(d){data[d.dataset.dn][1]=Math.max(0,data[d.dataset.dn][1]-1);bad=[];draw();return}
+    if(e.target.closest('#ck')){bad=G.data.map((x,i)=>data[i][1]===x[1]?-1:i).filter(i=>i>=0);
+      if(!bad.length){g.onclick=null;confetti();await speak(UI.barsOk);done()}else{draw();speak(UI.countBad)}}};
+}
+
+/* ---------- order ---------- */
+function orderGame(G,g,done){
+  let r=0;
+  const one=()=>{const R=G.rounds[r];if(!R){g.onclick=null;done();return}
+    const mix=shuffle(R.items.map((x,i)=>i));let pos=0;
+    const draw=()=>{g.innerHTML=head(R.q)+`<div class="answer">${R.items.slice(0,pos).map(x=>`<span>${x[0]}</span>`).join('')}</div><div class="hand">${mix.filter(i=>i>=pos).map(i=>`<button class="cardx" data-c="${i}">${R.items[i][0]}</button>`).join('')}</div>`};
+    draw();speak(R.q);
+    g.onclick=async e=>{const c=e.target.closest('[data-c]');if(!c)return;const i=+c.dataset.c;
+      if(i===pos){pos++;draw();if(pos===R.items.length){g.onclick=null;confetti();await speak(UI.yay);r++;one()}else speak(R.items[i][1])}
+      else{c.classList.add('no');speak(UI.oops)}}};
+  one();
+}
+
+/* ---------- chatbot ---------- */
+function chatGame(G,g,done){
+  const ans=[];let qi=0;
+  const teach=()=>{
+    const Q=G.qs[qi];
+    if(!Q){chat();return}
+    g.innerHTML=head(UI.chatTeach)+`<div class="chat"><div class="msg me">${esc(Q.q)}</div></div><div class="qopts">${Q.o.map((o,i)=>`<button data-o="${i}"><span>🤖</span>${esc(o[0])}</button>`).join('')}</div>`;
+    speak(Q.q);
+    g.onclick=async e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=Q.o[b.dataset.o];
+      if(o[1]){g.onclick=null;b.classList.add('right');ans[qi]=o[0];await speak(o[0]);qi++;teach()}
+      else{b.classList.add('nope');speak(UI.notKind)}};
+  };
+  const chat=()=>{
+    const log=[];const used=new Set();
+    const draw=()=>{g.innerHTML=head(UI.chatNow)+`<div class="chat">${log.map(m=>`<div class="msg ${m[0]}">${esc(m[1])}</div>`).join('')}</div>
+      <div class="qchips">${G.qs.map((Q,i)=>`<button data-q="${i}" class="${used.has(i)?'used':''}">${esc(Q.q)}</button>`).join('')}<button data-q="u" class="${used.has('u')?'used':''}">${esc(G.unknown)}</button></div>
+      <button class="big" id="nx" ${used.size>=2?'':'disabled'}>Done ▶</button>`};
+    draw();speak(UI.chatNow);
+    g.onclick=async e=>{const b=e.target.closest('[data-q]');
+      if(b){const k=b.dataset.q;const q=k==='u'?G.unknown:G.qs[k].q,a=k==='u'?UI.dontKnow:ans[k];used.add(k==='u'?'u':+k);log.push(['me',q],['bot',a]);draw();await speak(q);speak(a);return}
+      if(e.target.closest('#nx')&&used.size>=2){g.onclick=null;addLab();done()}};
+  };
+  teach();
+}
+
+/* ---------- grid coding ---------- */
+const DIRS={U:['⬆️',-1,0],D:['⬇️',1,0],L:['⬅️',0,-1],R:['➡️',0,1]};
+function gridGame(G,g,done){
+  let li=0;
+  const level=()=>{
+    const V=G.levels[li];if(!V){g.onclick=null;done();return}
+    let prog=V.fix?[...V.fix]:[],reps=1,pos=[...V.s],running=false,hl=-1;
+    const isW=(r,c)=>V.w.some(x=>x[0]===r&&x[1]===c);
+    const msg=V.fix?UI.fixBug:(V.say||UI.grid);
+    const draw=()=>{
+      let cells='';for(let r=0;r<V.n;r++)for(let c=0;c<V.n;c++){const here=pos[0]===r&&pos[1]===c;cells+=`<div class="${isW(r,c)?'w':''}">${here?'🤖':(V.t[0]===r&&V.t[1]===c?'⭐':(isW(r,c)?'🧱':''))}</div>`}
+      g.innerHTML=head(msg)+`<div class="score">Level ${li+1} of ${G.levels.length}</div><div class="grid" style="grid-template-columns:repeat(${V.n},minmax(0,1fr))">${cells}</div>
+       <div class="prog-row">${prog.map((p,i)=>`<button data-p="${i}" class="${hl===i?'hl':''}">${DIRS[p][0]}</button>`).join('')||'<small style="color:var(--soft);padding:0 6px">Your code goes here</small>'}</div>`+
+       (V.rep?`<div class="reps">🔁 Repeat ${[1,2,3,4].map(n=>`<button data-r="${n}" class="${reps===n?'on':''}">×${n}</button>`).join('')}</div>`:'')+
+       (V.fix?'':`<div class="cmds">${['U','D','L','R'].map(d=>`<button data-d="${d}" aria-label="${d}">${DIRS[d][0]}</button>`).join('')}</div>`)+
+       `<div class="row2">${V.fix?`<button class="big grey" id="rs">↺ Reset</button>`:`<button class="big grey" id="del">⌫ Undo</button>`}<button class="big green" id="go">▶ Run</button></div>`};
+    draw();speak(msg);
+    const runCode=async()=>{
+      running=true;pos=[...V.s];draw();await wait(300);
+      const seq=[];for(let k=0;k<reps;k++)prog.forEach((p,i)=>seq.push([p,i]));
+      for(const [p,i] of seq){const nr=pos[0]+DIRS[p][1],nc=pos[1]+DIRS[p][2];hl=i;
+        if(nr<0||nc<0||nr>=V.n||nc>=V.n||isW(nr,nc)){draw();await speak(UI.gridBug);pos=[...V.s];hl=-1;running=false;draw();return}
+        pos=[nr,nc];draw();await wait(420)}
+      hl=-1;
+      if(pos[0]===V.t[0]&&pos[1]===V.t[1]){draw();confetti();await speak(UI.gridWin);li++;level()}
+      else{draw();await speak(UI.gridBug);pos=[...V.s];running=false;draw()}
+    };
+    g.onclick=e=>{if(running)return;
+      const d=e.target.closest('[data-d]'),p=e.target.closest('[data-p]'),r=e.target.closest('[data-r]');
+      if(d){if(V.max&&prog.length>=V.max){speak(V.say||UI.grid);return}prog.push(d.dataset.d);pos=[...V.s];draw();return}
+      if(p&&V.fix){const order=['U','R','D','L'];const i=+p.dataset.p;prog[i]=order[(order.indexOf(prog[i])+1)%4];pos=[...V.s];draw();return}
+      if(p&&!V.fix){prog.splice(+p.dataset.p,1);pos=[...V.s];draw();return}
+      if(r){reps=+r.dataset.r;draw();return}
+      if(e.target.closest('#del')){prog.pop();pos=[...V.s];draw();return}
+      if(e.target.closest('#rs')){prog=[...V.fix];pos=[...V.s];draw();return}
+      if(e.target.closest('#go')&&prog.length)runCode();
+    };
+  };
+  level();
+}
+
+/* ---------- free lab ---------- */
+const TOPICS=[['🍎🥕','Fruit or vegetable','F','V'],['🦅🐘','Can it fly?','Y','N'],['🐬🦁','Sea or land','S','L']];
+function labGame(G,g,done){
+  let runs=0;
+  const pickTopic=()=>{
+    g.innerHTML=head(UI.labPick)+`<div class="qopts">${TOPICS.map((t,i)=>`<button data-t="${i}"><span>${t[0]}</span>${t[1]}</button>`).join('')}</div>`+(runs?`<button class="big" id="nx">Finish lab ▶</button>`:'');
+    speak(UI.labPick);
+    g.onclick=e=>{const t=e.target.closest('[data-t]');if(t){g.onclick=null;speak(TOPICS[t.dataset.t][1]);lab(TOPICS[t.dataset.t])}
+      if(e.target.closest('#nx')){g.onclick=null;done()}};
+  };
+  const lab=T=>{
+    const pool=shuffle(Object.keys(C).filter(k=>C[k][3]===T[2]||C[k][3]===T[3]));let ex=[],sel=null;
+    const draw=()=>{const n1=ex.filter(x=>x[1]===T[2]).length,n2=ex.filter(x=>x[1]===T[3]).length;
+      g.innerHTML=head(UI.labSort)+`<div class="baskets">${[T[2],T[3]].map(b=>`<div class="basket ${sel?'pick':''}" data-b="${b}" role="button" tabindex="0"><h4><span>${BK[b][0]}</span>${BK[b][1]}</h4><div class="got">${ex.filter(x=>x[1]===b).map(x=>`<span class="chip">${C[x[0]][0]}</span>`).join('')}</div></div>`).join('')}</div>
+      <div class="hand">${pool.filter(k=>!ex.some(x=>x[0]===k)).map(k=>`<button class="cardx ${sel===k?'sel':''}" data-c="${k}">${C[k][0]}</button>`).join('')}</div>
+      <button class="big green" id="tr" ${n1&&n2&&pool.length-ex.length>=2?'':'disabled'}>🏋️ Train (${ex.length} cards)</button>`};
+    draw();speak(UI.labSort);
+    g.onclick=async e=>{const c=e.target.closest('[data-c]'),b=e.target.closest('[data-b]');
+      if(c){sel=c.dataset.c;draw();speak(C[sel][1]);return}
+      if(b&&sel){if(C[sel][3]===b.dataset.b){ex.push([sel,b.dataset.b]);sel=null;draw()}else{const x=g.querySelector('.cardx.sel');x&&x.classList.add('no');speak(UI.oops)}return}
+      const tr=e.target.closest('#tr');if(tr&&!tr.disabled){g.onclick=null;
+        g.innerHTML=head(UI.training)+`<div style="text-align:center;margin-top:20px"><span class="train">⚙️</span></div>`;speak(UI.training);await wait(1800);
+        const test=pool.filter(k=>!ex.some(x=>x[0]===k));const res=test.map(k=>[k,nn(ex,k)===C[k][3]]);const sc=res.filter(x=>x[1]).length;runs++;
+        S.lab=S.lab.filter(m=>m[1]!==T[1]+' Finder');S.lab.push([T[0].slice(0,2),T[1]+' Finder',`${sc}/${test.length}`]);save();
+        g.innerHTML=head(UI.labDone)+`<div class="bars"><div class="bar b2"><span>${ex.length} cards</span><div><i id="ba"></i></div><b>${sc}/${test.length}</b></div></div><div class="scenebox">${res.map(x=>`<span>${C[x[0]][0]}${x[1]?'✅':'❌'}</span>`).join('')}</div>
+          <div class="row2"><button class="big" id="again">🔁 Try again</button><button class="big grey" id="tp">🧪 New topic</button></div><button class="big green" id="nx">Finish lab ▶</button>`;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>$('ba').style.width=sc/test.length*100+'%'));
+        speak(UI.labDone);
+        g.onclick=e=>{if(e.target.closest('#again')){g.onclick=null;lab(T)}if(e.target.closest('#tp')){g.onclick=null;pickTopic()}if(e.target.closest('#nx')){g.onclick=null;done()}}}};
+  };
+  pickTopic();
+}
+
+/* ---------- quiz ---------- */
 function quiz(g,qi){
   const q=L.quiz[qi];if(!q){next();return}let first=true;
-  g.innerHTML=`<div class="bot-row">${bot()}<div class="bubble">${q[0]} ${sayBtn(q[0])}</div></div><div class="qopts">${q[1].map((o,i)=>`<button data-o="${i}"><span>${o[0]}</span>${o[1]}</button>`).join('')}</div>`;
+  g.innerHTML=head(q[0])+`<div class="qopts">${q[1].map((o,i)=>`<button data-o="${i}"><span>${o[0]}</span>${esc(o[1])}</button>`).join('')}</div>`;
   (qi===0?speak(UI.quizIntro).then(()=>speak(q[0])):speak(q[0]));
   g.onclick=async e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=q[1][b.dataset.o];
     if(o[2]){g.onclick=null;b.classList.add('right');if(first)quizFirst++;await speak(UI.yay);quiz(g,qi+1)}
-    else{first=false;b.classList.add('nope');speak(o[1]+'? '+UI.oops)}};
+    else{first=false;b.classList.add('nope');speak(wrongLine(o[1]))}};
 }
 
-/* end */
+/* ---------- end ---------- */
 function endLesson(g){
-  const stars=Math.max(1,quizFirst);S.stars[L.id]=Math.max(S.stars[L.id]||0,stars);S.done[L.id]=1;save();
+  const stars=Math.min(3,Math.max(1,Math.round(quizFirst/L.quiz.length*3)));S.stars[L.id]=Math.max(S.stars[L.id]||0,stars);S.done[L.id]=1;save();
   $('starCount').textContent=totalStars();confetti();
-  const isLast=L.id===LESSONS.length;
-  g.innerHTML=`<div class="end"><svg class="robot" viewBox="0 0 120 120">${botSVG()}</svg><div class="acc" style="font-size:40px">${ACC[L.id-1]}</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="bubble">${UI.end} ${sayBtn(UI.end)}</div>
-   ${isLast?`<div class="cert"><h2>🏆 Certificate</h2><div>Little AI Engineer</div><div class="nm">Ali Ayman</div><div>Trained the robot <b>${S.name||''}</b> and finished World 1</div><div style="font-size:40px">🤖🎓</div></div>`:''}
+  const w=WORLDS[L.world-1],worldEnd=w.lessons.every(l=>S.done[l.id])&&w.lessons[w.lessons.length-1]===L;
+  const isFinal=worldEnd&&w.n===5,isW1=worldEnd&&w.n===1;
+  const cert=(t,sub)=>`<div class="cert"><h2>🏆 ${t}</h2><div class="nm">Ali Ayman</div><div>${sub}</div><div style="font-size:40px">🤖🎓</div></div>`;
+  g.innerHTML=`<div class="end"><svg class="robot" viewBox="0 0 120 120">${botSVG()}</svg><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="bubble">${UI.end} ${sayBtn(UI.end)}</div>
+   ${isFinal?cert('Young AI Builder','Finished all 5 worlds with the robot <b>'+esc(S.name||'')+'</b>'):isW1?cert('Little AI Engineer','Trained the robot <b>'+esc(S.name||'')+'</b> and finished World 1'):worldEnd?cert('World '+w.n+' complete',esc(w.title)):''}
    <button class="big" id="nx">Map 🗺️</button></div>`;
-  speak(isLast?UI.cert:UI.end+' '+UI.rest);$('nx').onclick=drawMap;
+  speak(isFinal?UI.final:isW1?UI.cert:worldEnd?UI.worldDone:UI.end+' '+UI.rest);$('nx').onclick=drawMap;
 }
 
-/* parent guide */
-$('guide').innerHTML=LESSONS.map(l=>`<li><b>${l.title}:</b> ${l.ask}</li>`).join('');
+/* ---------- parent guide ---------- */
+$('guide').innerHTML=WORLDS.map(w=>`<h4>${w.title}</h4><ol>${w.lessons.map(l=>`<li><b>${esc(l.title)}:</b> ${esc(l.ask)}</li>`).join('')}</ol>`).join('');
 $('parentBtn').onclick=()=>$('parent').classList.remove('hide');
 $('closeParent').onclick=()=>$('parent').classList.add('hide');
 $('resetBtn').onclick=()=>{if($('resetBtn').dataset.sure){S={name:null,stars:{},done:{},lab:[]};save();$('parent').classList.add('hide');$('resetBtn').textContent='Start again (delete progress)';delete $('resetBtn').dataset.sure;welcome()}else{$('resetBtn').dataset.sure=1;$('resetBtn').textContent='Sure? Tap again to delete'}};
 $('homeBtn').onclick=()=>{if(S.name)drawMap()};
+$('wordsBtn').onclick=()=>{if(S.name)wordsPage()};
 
-/* all spoken lines, for recording */
-window.ALL_LINES=()=>{const s=new Set([UI.hello+' '+UI.nameAsk,...['pick','train','training','judge','yay','oops','fix','found','notWrong','quizIntro','mapHi','cert'].map(k=>UI[k]),...NAMES.map(n=>'Yay! My name is '+n.n+'. Thank you, Ali!')]);
-  for(const l of LESSONS){l.story.forEach(x=>s.add(x[1]));s.add(l.word.say);s.add(UI.newWord+' '+l.word.say);l.quiz.forEach(q=>{s.add(q[0]);q[1].forEach(o=>!o[2]&&s.add(o[1]+'? '+UI.oops))});(l.game.steps||[]).forEach(x=>x.t&&s.add(x.t))}
-  Object.values(C).forEach(c=>s.add(c[1]));Object.values(L1CARDS).forEach(c=>s.add(c[1]));Object.values(BK).forEach(b=>s.add('The robot says: '+b[1]));
-  for(const r of [UI.robotRight,UI.robotWrong])s.add(r+' '+UI.yay);s.add(UI.end+' '+UI.rest);s.add('See? The robot is smarter now!');s.add('See the difference?');
-  for(let a=0;a<=8;a++)for(const n of [4,6])if(a<=n)s.add(`${UI.score}: ${a} out of ${n}`);
-  return [...s].map(t=>({id:hash(t),t}))};
+/* ---------- every line the app can say (for recording) ---------- */
+window.ALL_LINES=()=>{const s=new Set(['Hi Ali! I am a little robot. I don\'t know anything yet. You will teach me! Pick a name for me.',...NAMES.map(n=>'Yay! My name is '+n.n+'. Thank you, Ali!'),
+  ...['pick','train','training','judge','yay','oops','fix','found','notWrong','quizIntro','mapHi','cert','count','countOk','countBad','bars','barsOk','order','chatTeach','notKind','chatNow','dontKnow','grid','gridWin','gridBug','fixBug','labPick','labSort','labDone','worldDone','final','wordGame'].map(k=>UI[k]),
+  UI.end+' '+UI.rest,UI.robotRight+' '+UI.yay,UI.robotWrong+' '+UI.yay,'See? The robot is smarter now!','See the difference?']);
+  for(const l of ALL_LESSONS){l.story.forEach(x=>s.add(x[1]));for(const w of [l.word,...(l.more||[])])s.add(w.say);s.add(UI.newWord+' '+l.word.say);
+    l.quiz.forEach(q=>{s.add(q[0]);q[1].forEach(o=>!o[2]&&s.add(wrongLine(o[1])))});
+    for(const G of (Array.isArray(l.game)?l.game:[l.game])){
+      if(G.type==='sort'){G.cards.forEach(c=>s.add(c[1]));G.rule&&s.add(G.rule)}
+      if(G.type==='ml')G.steps.forEach(x=>x.t&&s.add(x.t));
+      if(G.type==='pick')G.rounds.forEach(R=>{s.add(R.q);R.o.forEach(o=>!o[2]&&s.add(wrongLine(o[1])))});
+      if(G.type==='order')G.rounds.forEach(R=>{s.add(R.q);R.items.forEach(x=>s.add(x[1]))});
+      if(G.type==='chat'){s.add(G.unknown);G.qs.forEach(Q=>{s.add(Q.q);Q.o.forEach(o=>o[1]&&s.add(o[0]))})}
+      if(G.type==='grid')G.levels.forEach(V=>V.say&&s.add(V.say));
+    }}
+  Object.values(C).forEach(c=>s.add(c[1]));allWords().forEach(w=>s.add(w.ar));Object.values(BK).forEach(b=>s.add('The robot says: '+b[1]));TOPICS.forEach(t=>s.add(t[1]));
+  for(let a=0;a<=6;a++)for(const n of [4,6])if(a<=n)s.add(`${UI.score}: ${a} out of ${n}`);
+  return [...new Set([...s].map(clean))].map(t=>({id:hash(t),t}))};
 
 S.name?drawMap():welcome();
 }
