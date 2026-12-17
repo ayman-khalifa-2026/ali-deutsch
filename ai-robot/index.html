@@ -67,6 +67,9 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 .world.w3{background:linear-gradient(180deg,#b9a6ff,#e3dbff)}
 .world.w4{background:linear-gradient(180deg,#7fe3b0,#d2f7e3)}
 .world.w5{background:linear-gradient(180deg,#ff9db8,#ffdbe5)}
+.world.w6{background:linear-gradient(180deg,#8fd3ff,#d9f0ff)}
+.world.w7{background:linear-gradient(180deg,#ffb066,#ffe2c4)}
+.world.w8{background:linear-gradient(180deg,#9ee493,#dcf7d6)}
 .world h2{margin:0 0 6px;font-size:24px;line-height:1.2;color:#1b1f3b}
 .world.locked{background:var(--card);opacity:.7}
 .world.locked h2{color:var(--ink)}
@@ -221,6 +224,15 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
 .reps button.on{background:var(--acc);color:#fff}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .row2 .big{margin-top:12px}
+.site{background:var(--card);border-radius:20px;padding:10px 12px;margin-top:12px;text-align:center}
+.site a.big{margin-top:0;text-decoration:none;font-size:22px;padding:10px}
+.site small{display:block;margin-top:6px;font-size:16px;color:var(--soft)}
+.pstep{background:var(--card);border-radius:24px;padding:14px;margin-top:10px;text-align:center}
+.pstep .pic{font-size:70px;line-height:1.1}
+.pstep .line{font-size:22px;font-weight:700;line-height:1.35;margin-top:6px}
+.stage{margin-top:26px;background:var(--acc);color:#fff;border-radius:24px;padding:14px 16px}
+.stage h2{margin:0;font-size:24px;line-height:1.2}
+.stage small{font-size:16px}
 </style>
 
 <style>
@@ -423,7 +435,124 @@ const WORLDS=[
  story:[['🏆','Final mission, Ali! Use everything you learned.'],['🔁','Use steps and loops to get the star!']],
  game:[{type:'grid',levels:[{n:5,s:[0,0],t:[4,4],w:[[0,2],[2,0],[1,2]],max:2,rep:1,say:'Two steps and a loop!'},{n:5,s:[4,0],t:[0,4],w:[[3,0],[4,2],[1,3]]}]},{type:'pick',rounds:[{q:'Data, training, test. What do we get at the end?',o:[['🧠','A model',1],['🍕','A pizza']]},{q:'How do apps talk to each other?',o:[['🔌','With an A P I',1],['📮','With a letter']]},{q:'A list of steps is…',o:[['📋','An algorithm',1],['🎵','A song']]}]}],
  quiz:[['Who builds A I?',[['🦸','An A I engineer, like me!',1],['🧙','A wizard']]],['What is the most important thing to make good A I?',[['🗂️','Good data',1],['🎨','Nice colors']]]]}
+]},
+{n:6,stage2:1,title:'World 6: Train a Real AI 📷',lessons:[
+{id:'w6-1',icon:'👍',title:'Meet Teachable Machine',word:W('Class','A group of examples with one name','🗂️👍','Class. A group of examples with one name, like thumbs up.'),
+ more:[W('Sample','One example: one picture or one sound','🖼️','Sample. One example. One picture or one sound.'),W('Webcam','The camera on the computer','📷','Webcam. The camera on the computer.')],
+ ask:'Show me your AI! Can it tell thumbs up from thumbs down?',
+ story:[['💻','Now you will train a real A I on the computer!'],['📷','The website is called Teachable Machine. It uses the camera.'],['👍👎','You will teach it: thumbs up, or thumbs down. Ask Baba or Mama to sit with you.']],
+ game:{type:'project',site:['Teachable Machine','https://teachablemachine.withgoogle.com/','teachablemachine.withgoogle.com'],
+  steps:[['💻','Open Teachable Machine on the computer. Press Get Started.'],['🖼️','Press Image Project. Then press Standard image model.'],['✏️','Change the name Class 1 to Thumbs up. Change Class 2 to Thumbs down. A grown up can help you type.'],['📷','Under Thumbs up, press Webcam. If the computer asks to use the camera, press Allow.'],['👍','Show a thumbs up. Press and hold Hold to Record. Move your hand a little. Get about 100 pictures.'],['👎','Now do the same for Thumbs down.'],['🏋️','Press Train Model. Wait. Do not close the page!'],['🔍','Look at Preview. Show a thumbs up, then a thumbs down. Does the A I know?']],
+  check:'Did your A I know thumbs up and thumbs down?',help:['Put more light in the room.','Record more pictures. Move your hand near and far.','Make sure only your hand is moving.']},
+ quiz:[['In Teachable Machine, Thumbs up is a…',[['🗂️','Class',1],['🎂','Cake']]],['Why do we move our hand when we record?',[['📸','To give many different examples',1],['💤','To sleep']]]]},
+{id:'w6-2',icon:'✊',title:'Rock, paper, scissors',word:W('Confidence','How sure the AI is','📊','Confidence. How sure the A I is. A long bar means very sure.'),
+ ask:'Play rock, paper, scissors with his AI. When does it get confused?',
+ story:[['✊✋✌️','Now you will teach the A I three things: rock, paper and scissors!'],['📊','Look at the bars in Preview. A long bar means the A I is very sure.']],
+ game:{type:'project',site:['Teachable Machine','https://teachablemachine.withgoogle.com/','teachablemachine.withgoogle.com'],
+  steps:[['🖼️','Open Teachable Machine. Start a new Image Project.'],['➕','Press Add a class. Now you have three classes.'],['✏️','Name them Rock, Paper and Scissors.'],['✊','Record Rock with the webcam. Move your hand near and far.'],['✋','Record Paper.'],['✌️','Record Scissors.'],['🏋️','Press Train Model and wait.'],['📊','Test it! Look at the bars. Which one is the longest?']],
+  check:'Did your A I know rock, paper and scissors?',help:['Paper and scissors can look the same. Record more examples of each.','Keep the same background for all three.','Record about 100 pictures for every class.']},
+ quiz:[['A long bar means the A I is…',[['😎','Very sure',1],['🤷','Not sure']]],['How many classes for rock, paper, scissors?',[['3️⃣','Three',1],['2️⃣','Two']]]]},
+{id:'w6-3',icon:'👏',title:'Sound AI',word:W('Audio','Sound that a computer can hear','🔊','Audio. Sound that a computer can hear and use.'),
+ more:[W('Microphone','The part that hears sound','🎤','Microphone. The part of the computer that hears sound.')],
+ ask:'Clap, snap and stay quiet. Does his AI hear the difference?',
+ story:[['👂','A I can learn sounds too! Like a voice assistant.'],['👏','You will teach the A I to know a clap.'],['🤫','First, the A I must learn what quiet sounds like. We call it background noise.']],
+ game:{type:'project',site:['Teachable Machine','https://teachablemachine.withgoogle.com/','teachablemachine.withgoogle.com'],
+  steps:[['🔊','Open Teachable Machine. Press Audio Project.'],['🎤','In Background Noise, press Mic. If it asks, press Allow.'],['🤫','Be very quiet. Press Record. Wait 20 seconds. Then press Extract Sample.'],['✏️','Change Class 2 to Clap.'],['👏','Press Mic. Clap during the recording. Do it again until you have 8 samples.'],['➕','Add a class called Snap or Whistle. Record 8 samples.'],['🏋️','Press Train Model and wait.'],['👂','Test it! Clap, then snap. Does the A I hear it?']],
+  check:'Did your A I hear the clap?',help:['Turn off the TV. A quiet room works best.','Clap loud and clear in every sample.','Record more samples.']},
+ quiz:[['The A I hears sound with the…',[['🎤','Microphone',1],['👀','Eyes']]],['Why do we record quiet background noise?',[['🤫','So the A I knows what nothing sounds like',1],['🎵','To play music']]]]},
+{id:'w6-4',icon:'🧪',title:'Experiment: trick the AI',word:W('Bias','When the data is not fair or not varied, so the AI is wrong sometimes','⚖️','Bias. When the data is not fair or not varied. Then the A I is wrong for some people or places.'),
+ ask:'What happened when you changed the light or the background?',
+ story:[['🧪','Scientists try to break their A I, to make it better!'],['💡','If you only train in one light, the A I can get confused in a new light.'],['🌈','Good data has many different examples. Different light, places and people.']],
+ game:{type:'project',site:['Teachable Machine','https://teachablemachine.withgoogle.com/','teachablemachine.withgoogle.com'],
+  steps:[['🖼️','Make a new Image Project with two classes: Cup and Book.'],['5️⃣','Record only 5 pictures of each. Press Train Model.'],['🔍','Test it. Is it good? Write down what you see.'],['💡','Now turn off a light, or move to another room. Test again. Is it worse?'],['👨','Ask Baba to hold the cup. Does the A I still know it?'],['📚','Now record 100 pictures of each, in different light and places.'],['🏋️','Train again and test. Is it better now?']],
+  check:'Did more different examples make the A I better?',help:['Use the same cup and book every time.','Show the objects from the front, the side and far away.']},
+ quiz:[['The A I only saw one room. In a new room it…',[['😵','Can make mistakes',1],['🦸','Is always perfect']]],['Good data has…',[['🌈','Many different examples',1],['1️⃣','Only one example']]]]},
+{id:'w6-5',icon:'🏆',title:'Mission: your own AI',word:W('Iteration','Doing it again to make it better','🔄','Iteration. Doing it again and again to make it better.'),
+ ask:'What did he choose to teach his AI? Ask him to show the family!',lab:['📷','My Teachable Machine AI'],
+ story:[['🏆','Mission! You choose what your A I will learn.'],['💡','Ideas: happy face or sad face. My toy or my brother\'s toy. Full cup or empty cup.'],['🔄','Train, test, then make it better. That is how real engineers work.']],
+ game:{type:'project',site:['Teachable Machine','https://teachablemachine.withgoogle.com/','teachablemachine.withgoogle.com'],
+  steps:[['💭','Choose your idea. Tell Baba or Mama.'],['🖼️','Make a new project. Image or Audio.'],['✏️','Name your classes.'],['📷','Record many different examples for each class.'],['🏋️','Train Model.'],['🔍','Test it. Find one mistake.'],['🔄','Add more examples to fix the mistake. Train again.'],['🎉','Show your A I to the family!']],
+  check:'Does your own A I work?',help:['Choose things that look very different first.','Add more examples where it makes mistakes.']},
+ quiz:[['Real engineers…',[['🔄','Train, test, and improve again',1],['🛑','Stop after one try']]],['To fix a mistake, we add…',[['➕','More good examples',1],['🍬','Candy']]]]}
+]},
+{n:7,stage2:1,title:'World 7: Code with Scratch 🐱',lessons:[
+{id:'w7-1',icon:'🐱',title:'Hello Scratch',word:W('Sprite','A character in Scratch, like the cat','🐱','Sprite. A character in Scratch, like the cat.'),
+ more:[W('Block','A piece of code you can drag','🧩','Block. A piece of code. You drag it and snap it together.'),W('Event','Something that starts the code, like the green flag','🚩','Event. Something that starts the code, like clicking the green flag.')],
+ ask:'What does the cat say when he presses the green flag?',
+ story:[['🐱','Scratch is a free website for kids to make games and stories with code.'],['🧩','In Scratch, code is made of blocks. You snap them together like puzzle pieces.'],['🚩','The green flag starts your code!']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['💻','Open Scratch on the computer. Press Create at the top.'],['🟨','Press the yellow Events color. Drag the block When green flag clicked into the middle.'],['🟪','Press the purple Looks color. Drag Say Hello! for 2 seconds. Snap it under the yellow block.'],['✏️','Change Hello! to Hi, I am Ali!'],['🚩','Press the green flag above the stage. The cat talks!'],['➕','Add one more Say block with a new sentence.']],
+  check:'Did the cat say your words?',help:['The blocks must snap together. Drag them close until they click.','Press the green flag above the cat, not the yellow block.']},
+ quiz:[['The cat in Scratch is a…',[['🐱','Sprite',1],['🍕','Pizza']]],['What starts the code?',[['🚩','The green flag',1],['🛑','The red stop sign']]]]},
+{id:'w7-2',icon:'🏃',title:'Make it move',word:W('Animation','Pictures that change fast to look like moving','🎞️','Animation. Pictures that change fast, so they look like they are moving.'),
+ more:[W('Costume','One picture of a sprite','👕','Costume. One picture of a sprite. Changing costumes makes it walk.')],
+ ask:'Can he make the cat walk faster or slower?',
+ story:[['🏃','Let\'s make the cat walk!'],['🔁','You will use a forever loop. It repeats the steps again and again.'],['🎞️','When the cat changes its costume, it looks like it is walking. That is animation!']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['🚩','Start with When green flag clicked.'],['🟧','From orange Control, drag Forever. Snap it under.'],['🟦','From blue Motion, drag Move 10 steps inside Forever.'],['↩️','Also from Motion, drag If on edge, bounce inside Forever.'],['🟪','From Looks, drag Next costume inside Forever.'],['⏱️','From Control, drag Wait 1 seconds inside. Change 1 to 0.1.'],['▶️','Press the green flag. The cat walks! Press the red stop sign to stop.']],
+  check:'Did your cat walk and bounce?',help:['Put all the blocks inside the Forever block.','If the cat walks upside down, that is OK. It is a fun bug!']},
+ quiz:[['A forever loop…',[['🔁','Repeats again and again',1],['1️⃣','Runs one time']]],['Changing costumes makes…',[['🎞️','Animation',1],['🥤','Juice']]]]},
+{id:'w7-3',icon:'🍎',title:'Catch the apple',word:W('Condition','A question the code checks: yes or no','❓','Condition. A question the code checks. Is it yes or no?'),
+ ask:'How did the code know the cat caught the apple?',
+ story:[['🍎','Let\'s make a game! Apples fall, and the cat catches them.'],['⌨️','You move the cat with the arrow keys.'],['❓','The code checks: is the apple touching the cat? That is an if-then condition.']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['🐱','Cat code: drag When right arrow key pressed. Add Change x by 10.'],['⬅️','Add When left arrow key pressed. Add Change x by minus 10.'],['🍎','Press Choose a Sprite, the round cat button at the bottom right. Pick Apple.'],['🚩','Apple code: When green flag clicked. Then Go to x: 0, y: 180.'],['🔁','Add Forever. Inside, put Change y by minus 5.'],['❓','Inside Forever, add If touching Cat, then. Inside it, put Go to x: 0, y: 180.'],['⬇️','Also add: If y position less than minus 170, then go to the top.'],['🎮','Press the green flag and play!']],
+  check:'Can the cat catch the apple?',help:['The Touching block is in light blue Sensing.','The y position block is in Motion. The less than block is in green Operators.','Ask a grown up to help you find the blocks.']},
+ quiz:[['If the apple touches the cat, then…',[['⬆️','It goes back to the top',1],['💤','The cat sleeps']]],['A condition is a question with…',[['✅','Yes or no',1],['🎨','Colors']]]]},
+{id:'w7-4',icon:'🔢',title:'Keep score',word:W('Variable','A box that keeps a number, like your score','📦','Variable. A box that keeps a number, like your score.'),
+ ask:'What is his best score? Can he add a timer too?',
+ story:[['🔢','Every game needs a score!'],['📦','A variable is like a box. It keeps a number. The number can change.']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['📂','Open your apple game.'],['🟧','Press the dark orange Variables color. Press Make a Variable. Name it Score.'],['0️⃣','Apple code: under When green flag clicked, add Set Score to 0.'],['➕','Inside If touching Cat, add Change Score by 1.'],['🎮','Play! Watch the score go up.'],['💾','Save your game: press File, then Save to your computer.']],
+  check:'Does your score go up when you catch an apple?',help:['Make sure Change Score by 1 is inside the If touching block.','Set Score to 0 must be at the start, not inside Forever.']},
+ quiz:[['A variable is like…',[['📦','A box that keeps a number',1],['🚲','A bike']]],['When you catch an apple, the score…',[['⬆️','Goes up by 1',1],['⬇️','Goes to zero']]]]},
+{id:'w7-5',icon:'🏆',title:'Mission: your own game',word:W('Project','Something you build from start to end','🏗️','Project. Something you plan and build from start to end.'),
+ ask:'Play his game! Ask him what he wants to add next.',lab:['🎮','My Scratch Game'],
+ story:[['🏆','Mission! Make your own game or story.'],['📝','Use what you know: an event, a loop, an if-then, and a variable.'],['🎉','Then show it to the family!']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['💭','Choose an idea. A game, a story, or a dance.'],['🐶','Choose your sprites and a backdrop.'],['🚩','Use an event, like the green flag.'],['🔁','Use a loop.'],['❓','Use an if-then.'],['📦','Use a variable.'],['🐞','Test it. Find bugs and fix them.'],['💾','Save it: File, then Save to your computer.']],
+  check:'Did you finish your own project?',help:['Start small. Add more later.','If something breaks, undo your last change.']},
+ quiz:[['Before you build, you…',[['💭','Plan your idea',1],['😴','Go to sleep']]],['Saving your game means you can…',[['📂','Open it again later',1],['🗑️','Lose it']]]]}
+]},
+{n:8,stage2:1,title:'World 8: Scratch + AI 🤖',lessons:[
+{id:'w8-1',icon:'🗣️',title:'The talking cat',word:W('Text to Speech','The computer reads words out loud','📝➡️🔊','Text to speech. The computer reads words out loud. Like the voice in this app!'),
+ more:[W('Extension','Extra blocks you add to Scratch','🧰','Extension. Extra blocks you can add to Scratch, like A I blocks.')],
+ ask:'What did his cat say? Which voice did he choose?',
+ story:[['🗣️','Scratch has A I blocks! They are called extensions.'],['🔊','The Text to Speech blocks make the cat talk out loud.']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['🧰','Open Scratch. Press the blue button at the bottom left: Add Extension.'],['🗣️','Choose Text to Speech.'],['🚩','Drag When green flag clicked.'],['💬','Add Speak hello. Change hello to your own words.'],['🎭','Add Set voice to. Try giant, kitten, or squeak!'],['🔊','Press the green flag. Turn up the sound!']],
+  check:'Did your cat talk out loud?',help:['Turn up the computer sound.','The computer must be on the internet for this extension.']},
+ quiz:[['Text to Speech makes the computer…',[['🔊','Read words out loud',1],['🖨️','Print paper']]],['Extra blocks in Scratch are called…',[['🧰','Extensions',1],['🧦','Socks']]]]},
+{id:'w8-2',icon:'🌍',title:'Translator cat',word:W('Machine Translation','AI that changes words into another language','🌍','Machine translation. A I that changes words into another language.'),
+ ask:'Ask his cat to translate a word into German. Is it right?',
+ story:[['🌍','You learn English, Arabic and German. A I can translate too!'],['🐱','You will make a cat that asks a word, then says it in German.']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['🧰','Add two extensions: Translate and Text to Speech.'],['🚩','Drag When green flag clicked.'],['❓','From Sensing, add Ask What\'s your name? and wait. Change it to Give me a word.'],['🌍','Add Speak. Inside it, put Translate hello to German.'],['📥','From Sensing, drag Answer into the hello space.'],['🗣️','Add Set language to German, so the voice sounds German.'],['🎉','Press the green flag. Type a word. The cat says it in German!']],
+  check:'Did the cat say your word in German?',help:['Answer goes inside the Translate block.','Try other languages too, like Arabic.']},
+ quiz:[['Machine translation changes words into…',[['🌍','Another language',1],['🔢','Numbers']]],['Is A I translation always right?',[['👎','No, check it',1],['👍','Yes, always']]]]},
+{id:'w8-3',icon:'🎈',title:'Move to play',word:W('Motion Detection','The camera sees when something moves','🏃📷','Motion detection. The camera sees when something moves.'),
+ ask:'Play his balloon game. Can you pop a balloon by waving?',
+ story:[['🎈','Now you will play with your body! Wave your hand to pop balloons.'],['📷','The Video Sensing blocks use the webcam to see movement.'],['🔒','These blocks do not save pictures of your face.']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['🎈','Choose a new sprite: Balloon.'],['🧰','Add the Video Sensing extension. Press Allow for the camera.'],['👋','Drag When video motion > 10.'],['💥','Add Start sound pop. Add Go to random position.'],['🖐️','Wave your hand on the balloon. Pop!'],['📦','Bonus: add a Score variable that goes up for every pop.']],
+  check:'Can you pop the balloon by waving?',help:['Stand still, then wave only near the balloon.','Change 10 to 30 if it pops too easily.']},
+ quiz:[['Video Sensing sees…',[['🏃','Movement',1],['👃','Smells']]],['Do these blocks save pictures of your face?',[['👎','No',1],['👍','Yes']]]]},
+{id:'w8-4',icon:'🎩',title:'Face fun',word:W('Face Detection','AI finds where a face is in a picture','🙂🔍','Face detection. A I finds where a face is in a picture.'),
+ ask:'What did he put on his face? A hat? Glasses?',
+ story:[['🙂','A I can find your face in the camera.'],['🎩','You will make a hat that follows your head!']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['🎩','Choose a sprite like a hat or glasses.'],['🧰','Add the Face Sensing extension. Press Allow for the camera.'],['🚩','Drag When green flag clicked. Add Forever.'],['👃','Inside Forever, put Go to nose. Try top of head for a hat.'],['🔄','Also try Point in direction of face tilt.'],['📸','Move your head. The hat follows you!']],
+  check:'Does your sprite follow your face?',help:['Sit in good light, facing the camera.','Make the sprite smaller if it is too big.']},
+ quiz:[['Face detection finds…',[['🙂','Where a face is',1],['🔑','Lost keys']]],['Which part does the A I use to follow you?',[['📷','The webcam',1],['🎧','Headphones']]]]},
+{id:'w8-5',icon:'🏆',title:'Mission: AI helper',word:W('AI Maker','A person who makes things with AI','🛠️🤖','A I maker. A person who makes new things with A I. Like you!'),
+ ask:'Ask him to present his AI helper, like a real engineer.',lab:['🤖','My AI Helper'],
+ story:[['🏆','Final mission of Stage 2! Build an A I helper in Scratch.'],['🤖','Your helper can talk, translate, and see you move.'],['🎤','Then present it to your family, like a real engineer.']],
+ game:{type:'project',site:['Scratch','https://scratch.mit.edu/projects/editor/','scratch.mit.edu'],
+  steps:[['💭','Plan it: what will your helper do? Draw it on paper.'],['🗣️','Make it say hello with Text to Speech.'],['❓','Make it ask a question with Ask and wait.'],['🌍','Make it translate the answer.'],['👋','Make it react when you wave, with Video Sensing.'],['🐞','Test and fix bugs.'],['💾','Save it: File, then Save to your computer.'],['🎤','Show it to your family. Explain how it works.']],
+  check:'Did you build and show your A I helper?',help:['Build one part at a time. Test after each part.','It is OK if it is not perfect. Engineers improve step by step.']},
+ quiz:[['A good engineer…',[['🔁','Builds one part, then tests it',1],['🙈','Never tests']]],['Your A I helper used…',[['🧰','Scratch A I extensions',1],['🪄','Magic']]]]}
 ]}
+
 ];
 const ALL_LESSONS=WORLDS.flatMap(w=>w.lessons.map(l=>(l.world=w.n,l)));
 
@@ -435,7 +564,7 @@ const UI={pick:'Tap a card. Then tap the right basket.',train:'Press the Train b
  grid:'Give the robot steps. Then press Run.',gridWin:'You did it! The robot got the star!',gridBug:'Oops! A bug. Try again.',fixBug:'This code has a bug. Press Run to see it. Tap a wrong arrow to change it.',
  labPick:'Pick a topic for your robot.',labSort:'Teach the robot with some cards. Then press Train.',labDone:'Here is the test! More good examples make a smarter robot.',
  moreWords:'More words!',worldDone:'You finished this world! A new world is open!',final:'Amazing, Ali! You finished all five worlds. You are a young A I builder!',
- wordGame:'Which word matches? Listen and tap.'};
+ wordGame:'Which word matches? Listen and tap.',projIntro:'Do each step on the computer. Tap Done when you finish a step.',projOk:'Amazing! You did it!',projHelp:'No problem. Try these tips. Then try again.',final2:'Fantastic, Ali! You finished Stage 2. You are a junior A I maker!'};
 
 /* ================= STORAGE ================= */
 const KEY='ali-ai-v2';try{localStorage.removeItem('ali-ai-v1')}catch(e){}
@@ -496,9 +625,12 @@ function drawMap(){
   $('accs').textContent=WORLDS.filter(w=>w.lessons.every(l=>S.done[l.id])).map(w=>'🏅').join('')+(ALL_LESSONS.filter(l=>S.done[l.id]).length?' '+ALL_LESSONS.filter(l=>S.done[l.id]).length+' lessons':'');
   const next=ALL_LESSONS.find(l=>!S.done[l.id]&&worldOpen(l.world));
   $('worlds').innerHTML=WORLDS.map(w=>{
+    const hd=w.stage2&&!WORLDS[w.n-2].stage2?`<div class="stage"><h2>🚀 Stage 2: Real tools</h2><small>Do these on the computer, with Baba or Mama. Keep this app open next to you. It reads every step.</small></div>`:'';
+    return hd+wHTML(w)}).join('');
+  function wHTML(w){
     if(!worldOpen(w.n))return `<div class="world locked"><h2>🔒 ${w.title}</h2><small>Finish World ${w.n-1} to open it.</small></div>`;
     return `<div class="world w${w.n}"><h2>${w.title}</h2><div class="path">${w.lessons.map((l,i)=>{const st=S.stars[l.id]||0;const open=S.done[l.id]||l===next;
-      return `<button class="stop ${l===next?'next':''}" data-l="${l.id}" ${open?'':'disabled'}><span class="ic">${open?l.icon:'🔒'}</span><span><b>${i+1}. ${l.title}</b><small>${S.done[l.id]?'⭐'.repeat(st)+'☆'.repeat(3-st):''}</small></span></button>`}).join('')}</div></div>`}).join('');
+      return `<button class="stop ${l===next?'next':''}" data-l="${l.id}" ${open?'':'disabled'}><span class="ic">${open?l.icon:'🔒'}</span><span><b>${i+1}. ${l.title}</b><small>${S.done[l.id]?'⭐'.repeat(st)+'☆'.repeat(3-st):''}</small></span></button>`}).join('')}</div></div>`}
   $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)startLesson(ALL_LESSONS.find(l=>String(l.id)===b.dataset.l))};
   $('shelf').innerHTML=S.lab.length?S.lab.map(m=>`<div class="model"><span>${m[0]}</span>${esc(m[1])}<br><b>${esc(m[2])}</b></div>`).join(''):'<div class="empty">Empty. Train your first robot in lesson 2!</div>';
   if(next){const el=document.querySelector('.stop.next');if(el&&next.world>1)el.scrollIntoView({block:'center'});speak(UI.mapHi)}
@@ -539,7 +671,7 @@ function run(){
   } else if(st.k==='game'){ const G=st.g;
     if(G.type==='sort')sortGame(G,g,next);else if(G.type==='ml')mlGame(G,g,next);else if(G.type==='pick')runPick(G,g,next);
     else if(G.type==='count')countGame(G,g,next);else if(G.type==='bars')barsGame(G,g,next);else if(G.type==='order')orderGame(G,g,next);
-    else if(G.type==='chat')chatGame(G,g,next);else if(G.type==='grid')gridGame(G,g,next);else if(G.type==='lab')labGame(G,g,next);
+    else if(G.type==='chat')chatGame(G,g,next);else if(G.type==='grid')gridGame(G,g,next);else if(G.type==='lab')labGame(G,g,next);else if(G.type==='project')projectGame(G,g,next);
   } else if(st.k==='word'){
     const w=L.word;
     g.innerHTML=`<div class="bubble">${UI.newWord} ${sayBtn(w.say)}</div><div class="word"><div class="pic">${w.pic}</div><div class="en">${esc(w.en)}</div><div class="ar">${esc(w.ar)}</div></div>`+
@@ -780,6 +912,33 @@ function labGame(G,g,done){
   pickTopic();
 }
 
+/* ---------- laptop project (step by step) ---------- */
+function projectGame(G,g,done){
+  let i=0;
+  const site=`<div class="site"><a class="big green" href="${G.site[1]}" target="_blank" rel="noopener">🔗 Open ${esc(G.site[0])}</a><small>On the computer, type: <b>${esc(G.site[2])}</b></small></div>`;
+  const step=()=>{
+    const S2=G.steps[i];
+    g.innerHTML=head(UI.projIntro)+site+`<div class="score">Step ${i+1} of ${G.steps.length}</div><div class="pstep"><div class="pic">${S2[0]}</div><div class="line">${esc(S2[1])} ${sayBtn(S2[1])}</div></div>
+      <div class="row2"><button class="big grey" id="bk" ${i?'':'disabled'}>◀ Back</button><button class="big" id="dn">✓ Done</button></div>`;
+    speak(S2[1]);
+    $('bk').onclick=()=>{if(i){i--;step()}};
+    $('dn').onclick=()=>{i++;i<G.steps.length?step():check()};
+  };
+  const check=()=>{
+    g.innerHTML=head(G.check)+`<div class="thumbs"><button id="yes" aria-label="Yes">👍</button><button id="no" aria-label="Not yet">👎</button></div>`;
+    speak(G.check);
+    $('yes').onclick=async()=>{confetti();addLab();await speak(UI.projOk);done()};
+    $('no').onclick=()=>{
+      g.innerHTML=head(UI.projHelp)+`<div class="more">${G.help.map((h,k)=>`<button data-h="${k}"><span>💡</span><div><b>${esc(h)}</b></div></button>`).join('')}</div>
+        <div class="row2"><button class="big" id="again">🔁 Try again</button><button class="big grey" id="skip">Go on ▶</button></div>`;
+      speak(UI.projHelp);
+      g.onclick=e=>{const b=e.target.closest('[data-h]');if(b)speak(G.help[b.dataset.h])};
+      $('again').onclick=()=>{g.onclick=null;i=0;step()};$('skip').onclick=()=>{g.onclick=null;done()};
+    };
+  };
+  step();
+}
+
 /* ---------- quiz ---------- */
 function quiz(g,qi){
   const q=L.quiz[qi];if(!q){next();return}let first=true;
@@ -795,12 +954,12 @@ function endLesson(g){
   const stars=Math.min(3,Math.max(1,Math.round(quizFirst/L.quiz.length*3)));S.stars[L.id]=Math.max(S.stars[L.id]||0,stars);S.done[L.id]=1;save();
   $('starCount').textContent=totalStars();confetti();
   const w=WORLDS[L.world-1],worldEnd=w.lessons.every(l=>S.done[l.id])&&w.lessons[w.lessons.length-1]===L;
-  const isFinal=worldEnd&&w.n===5,isW1=worldEnd&&w.n===1;
+  const isFinal=worldEnd&&w.n===5,isW1=worldEnd&&w.n===1,isS2=worldEnd&&w.n===8;
   const cert=(t,sub)=>`<div class="cert"><h2>🏆 ${t}</h2><div class="nm">Ali Ayman</div><div>${sub}</div><div style="font-size:40px">🤖🎓</div></div>`;
   g.innerHTML=`<div class="end"><svg class="robot" viewBox="0 0 120 120">${botSVG()}</svg><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="bubble">${UI.end} ${sayBtn(UI.end)}</div>
-   ${isFinal?cert('Young AI Builder','Finished all 5 worlds with the robot <b>'+esc(S.name||'')+'</b>'):isW1?cert('Little AI Engineer','Trained the robot <b>'+esc(S.name||'')+'</b> and finished World 1'):worldEnd?cert('World '+w.n+' complete',esc(w.title)):''}
+   ${isS2?cert('Junior AI Maker','Finished Stage 2: Teachable Machine, Scratch, and AI in Scratch'):isFinal?cert('Young AI Builder','Finished all 5 worlds with the robot <b>'+esc(S.name||'')+'</b>'):isW1?cert('Little AI Engineer','Trained the robot <b>'+esc(S.name||'')+'</b> and finished World 1'):worldEnd?cert('World '+w.n+' complete',esc(w.title)):''}
    <button class="big" id="nx">Map 🗺️</button></div>`;
-  speak(isFinal?UI.final:isW1?UI.cert:worldEnd?UI.worldDone:UI.end+' '+UI.rest);$('nx').onclick=drawMap;
+  speak(isS2?UI.final2:isFinal?UI.final:isW1?UI.cert:worldEnd?UI.worldDone:UI.end+' '+UI.rest);$('nx').onclick=drawMap;
 }
 
 /* ---------- parent guide ---------- */
@@ -813,7 +972,7 @@ $('wordsBtn').onclick=()=>{if(S.name)wordsPage()};
 
 /* ---------- every line the app can say (for recording) ---------- */
 window.ALL_LINES=()=>{const s=new Set(['Hi Ali! I am a little robot. I don\'t know anything yet. You will teach me! Pick a name for me.',...NAMES.map(n=>'Yay! My name is '+n.n+'. Thank you, Ali!'),
-  ...['pick','train','training','judge','yay','oops','fix','found','notWrong','quizIntro','mapHi','cert','count','countOk','countBad','bars','barsOk','order','chatTeach','notKind','chatNow','dontKnow','grid','gridWin','gridBug','fixBug','labPick','labSort','labDone','worldDone','final','wordGame'].map(k=>UI[k]),
+  ...['pick','train','training','judge','yay','oops','fix','found','notWrong','quizIntro','mapHi','cert','count','countOk','countBad','bars','barsOk','order','chatTeach','notKind','chatNow','dontKnow','grid','gridWin','gridBug','fixBug','labPick','labSort','labDone','worldDone','final','wordGame','projIntro','projOk','projHelp','final2'].map(k=>UI[k]),
   UI.end+' '+UI.rest,UI.robotRight+' '+UI.yay,UI.robotWrong+' '+UI.yay,'See? The robot is smarter now!','See the difference?']);
   for(const l of ALL_LESSONS){l.story.forEach(x=>s.add(x[1]));for(const w of [l.word,...(l.more||[])])s.add(w.say);s.add(UI.newWord+' '+l.word.say);
     l.quiz.forEach(q=>{s.add(q[0]);q[1].forEach(o=>!o[2]&&s.add(wrongLine(o[1])))});
@@ -824,6 +983,7 @@ window.ALL_LINES=()=>{const s=new Set(['Hi Ali! I am a little robot. I don\'t kn
       if(G.type==='order')G.rounds.forEach(R=>{s.add(R.q);R.items.forEach(x=>s.add(x[1]))});
       if(G.type==='chat'){s.add(G.unknown);G.qs.forEach(Q=>{s.add(Q.q);Q.o.forEach(o=>o[1]&&s.add(o[0]))})}
       if(G.type==='grid')G.levels.forEach(V=>V.say&&s.add(V.say));
+      if(G.type==='project'){G.steps.forEach(x=>s.add(x[1]));s.add(G.check);G.help.forEach(h=>s.add(h))}
     }}
   Object.values(C).forEach(c=>s.add(c[1]));allWords().forEach(w=>s.add(w.ar));Object.values(BK).forEach(b=>s.add('The robot says: '+b[1]));TOPICS.forEach(t=>s.add(t[1]));
   for(let a=0;a<=6;a++)for(const n of [4,6])if(a<=n)s.add(`${UI.score}: ${a} out of ${n}`);
