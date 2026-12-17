@@ -438,7 +438,7 @@ const UI={pick:'Tap a card. Then tap the right basket.',train:'Press the Train b
  wordGame:'Which word matches? Listen and tap.'};
 
 /* ================= STORAGE ================= */
-const KEY='ali-ai-v1';
+const KEY='ali-ai-v2';try{localStorage.removeItem('ali-ai-v1')}catch(e){}
 let S={name:null,stars:{},done:{},lab:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
