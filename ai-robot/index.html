@@ -645,25 +645,40 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ================= VOICE ================= */
-let MANIFEST=null,cur=null,arVoice=null;
-fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(m=>MANIFEST=m).catch(()=>{});
+let MANIFEST=null,cur=null,arVoice=null,src=null,playId=0;
+const BASE=new URL('audio/',location.href).href;
+const manP=fetch(BASE+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>MANIFEST=m).catch(()=>null);
 const pickVoice=()=>{const v=speechSynthesis.getVoices();arVoice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 const hash=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
 const HEARD=new Set();
 const clean=t=>t.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').replace(/\s+/g,' ').trim();
+/* Voice plays through Web Audio (the same sound system as the tap clicks). */
+let VAC=null;const BUF=new Map();
+function getAC(){try{VAC=VAC||window.AC||new (window.AudioContext||window.webkitAudioContext)();window.AC=VAC;if(VAC.state==='suspended')VAC.resume();return VAC}catch(e){return null}}
+async function loadBuf(f){if(BUF.has(f))return BUF.get(f);const ac=getAC();const p=fetch(BASE+f).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>ac.decodeAudioData(ab,ok,no)));BUF.set(f,p);p.catch(()=>BUF.delete(f));if(BUF.size>60)BUF.delete(BUF.keys().next().value);return p}
+const SND={last:'',mode:''};
 function speak(t){
   t=clean(t);HEARD.add(t);if(window.fb)fb(t);
-  return new Promise(res=>{
-    stopVoice();
+  const my=++playId;stopVoice(true);
+  return new Promise(async res=>{
+    let done=false;const fin=()=>{if(!done){done=true;res()}};
+    if(!MANIFEST)await Promise.race([manP,wait(1500)]);
+    if(my!==playId)return fin();
     const f=MANIFEST&&MANIFEST[hash(t)];
-    if(f){const a=new Audio('audio/'+f);cur=a;a.onended=a.onerror=()=>res();a.play().catch(()=>res());return}
-    if(!('speechSynthesis' in window)){res();return}
-    const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(arVoice)u.voice=arVoice;u.rate=.85;
-    u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,Math.max(2500,t.length*110));
+    if(f){
+      const ac=getAC();
+      if(ac){try{const buf=await loadBuf(f);if(my!==playId)return fin();
+          const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.onended=fin;src=s;s.start();SND.mode='webaudio';SND.last='ok';
+          setTimeout(fin,buf.duration*1000+800);return}catch(e){SND.last='webaudio: '+(e&&e.message||e)}}
+      try{const a=new Audio(BASE+f);cur=a;a.onended=a.onerror=fin;await a.play();SND.mode='html';return}catch(e){SND.last+=' | html: '+(e&&e.message||e);cur=null}
+    }
+    if(!('speechSynthesis' in window))return fin();
+    SND.mode='tts';const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(arVoice)u.voice=arVoice;u.rate=.85;
+    u.onend=u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.max(2500,t.length*110));
   });
 }
-function stopVoice(){if(cur){cur.pause();cur=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
+function stopVoice(keep){if(!keep)playId++;if(src){try{src.onended=null;src.stop()}catch(e){}src=null}if(cur){cur.pause();cur=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
 window.HEARD=HEARD;
 
 /* ================= HELPERS ================= */
@@ -979,14 +994,14 @@ const wTitle=w=>w.title.replace(/^World \d+: /,'');
 
 /* ---------- sounds (made in the browser, no files) ---------- */
 let AC=null;
-function tone(seq){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.01;
+function tone(seq){try{AC=getAC();if(!AC)return;const t0=AC.currentTime+.01;
   seq.forEach(([f,st,du,type,vol])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;
     g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(vol||.16,t0+st+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+st+du);
     o.connect(g);g.connect(AC.destination);o.start(t0+st);o.stop(t0+st+du+.05)})}catch(e){}}
 const SFX={tap:()=>tone([[600,0,.045,'triangle',.05]]),ok:()=>tone([[659,0,.12,'sine',.18],[988,.09,.22,'sine',.16]]),
   bad:()=>tone([[196,0,.16,'square',.05],[165,.11,.22,'square',.05]]),
   win:()=>tone([[523,0,.14],[659,.11,.14],[784,.22,.14],[1047,.33,.4]]),fire:()=>tone([[392,0,.12],[523,.1,.12],[784,.2,.3]])};
-document.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))SFX.tap()},true);
+document.addEventListener('pointerdown',e=>{getAC();if(e.target.closest('button,a'))SFX.tap()},true);
 
 /* ---------- right / wrong feedback sheet ---------- */
 const OKL=['yay','countOk','barsOk','gridWin','found','projOk'].map(k=>clean(UI[k]));
@@ -1117,9 +1132,12 @@ function profilePage(){
    <h2 class="sec">For parents</h2>
    <button class="big blue" id="pGuide">👪 Parent guide</button>
    <button class="big ${isInstalled()?'grey':''}" id="pInstall">${isInstalled()?'✓ App installed':'📲 Install app'}</button><p class="sub hide" id="pHow" style="margin-top:10px">In Chrome, tap the menu ⋮ at the top, then <b>Add to Home screen</b> or <b>Install app</b>.</p>
+   <button class="big blue" id="pSound">🔊 Test sound</button><p class="sub" id="pSoundRes" style="margin-top:10px;text-align:center"></p>
    <button class="big grey" id="pReset">Start again (delete progress)</button></div>`;
   $('view').onclick=async e=>{
     if(e.target.closest('#pGuide'))openGuide(0);
+    if(e.target.closest('#pSound')){$('pSoundRes').textContent='Playing…';SND.last='';await speak(UI.yay);
+      $('pSoundRes').textContent=SND.mode==='webaudio'&&SND.last==='ok'?'✅ Sound works! If you heard nothing, turn up the media volume.':'Sound check: '+(SND.mode||'none')+' '+(SND.last||'')+(MANIFEST?'':' (voice list not loaded — check internet)')}
     if(e.target.closest('#pInstall')&&!isInstalled()){if(installEvt){installEvt.prompt();await installEvt.userChoice;installEvt=null;profilePage()}else $('pHow').classList.remove('hide')}
     const r=e.target.closest('#pReset');
     if(r){if(r.dataset.sure){S={name:null,stars:{},done:{},lab:[],xp:0,days:{}};save();welcome()}else{r.dataset.sure=1;r.textContent='Sure? Tap again to delete'}}
