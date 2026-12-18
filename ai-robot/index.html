@@ -1132,7 +1132,7 @@ function profilePage(){
    <h2 class="sec">For parents</h2>
    <button class="big blue" id="pGuide">👪 Parent guide</button>
    <button class="big ${isInstalled()?'grey':''}" id="pInstall">${isInstalled()?'✓ App installed':'📲 Install app'}</button><p class="sub hide" id="pHow" style="margin-top:10px">In Chrome, tap the menu ⋮ at the top, then <b>Add to Home screen</b> or <b>Install app</b>.</p>
-   <button class="big blue" id="pSound">🔊 Test sound</button><p class="sub" id="pSoundRes" style="margin-top:10px;text-align:center"></p>
+   <button class="big blue" id="pSound">🔊 Test sound</button><p class="sub" id="pSoundRes" style="margin-top:10px;text-align:center"></p><p class="sub" style="text-align:center;font-size:13px">App version 3.1</p>
    <button class="big grey" id="pReset">Start again (delete progress)</button></div>`;
   $('view').onclick=async e=>{
     if(e.target.closest('#pGuide'))openGuide(0);
